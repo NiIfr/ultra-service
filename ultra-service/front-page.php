@@ -2,37 +2,50 @@
 /**
  * Front page template.
  *
+ * When the static front page is built in Elementor, its Elementor widgets
+ * render directly. Otherwise the default ten homepage sections render using
+ * the shared template parts.
+ *
  * @package Ultra_Service
  */
 
 get_header();
+
+$elementor_built = false;
+if ( is_singular() && class_exists( '\Elementor\Plugin' ) ) {
+	$doc = \Elementor\Plugin::$instance->documents->get( get_the_ID() );
+	if ( $doc && $doc->is_built_with_elementor() ) {
+		$elementor_built = true;
+	}
+}
 ?>
 
 <main id="primary" class="site-main front-page">
-	<?php get_template_part( 'template-parts/hero' ); ?>
-
 	<?php
-	if ( have_posts() ) {
+	if ( $elementor_built ) {
 		while ( have_posts() ) {
 			the_post();
-			if ( get_the_content() ) {
-				?>
-				<section class="section front-content">
-					<div class="container entry-content">
-						<?php the_content(); ?>
-					</div>
-				</section>
-				<?php
-			}
+			the_content();
+		}
+	} else {
+		$sections = array(
+			'hero',
+			'brands',
+			'services',
+			'projects',
+			'why',
+			'pricing',
+			'promo',
+			'testimonials',
+			'blog',
+			'consult',
+		);
+
+		foreach ( $sections as $section ) {
+			get_template_part( 'template-parts/home/' . $section );
 		}
 	}
 	?>
-
-	<?php get_template_part( 'template-parts/services-grid' ); ?>
-	<?php get_template_part( 'template-parts/projects-grid' ); ?>
-	<?php get_template_part( 'template-parts/testimonials' ); ?>
-	<?php get_template_part( 'template-parts/client-logos' ); ?>
-	<?php get_template_part( 'template-parts/cta' ); ?>
 </main>
 
 <?php

@@ -19,6 +19,9 @@ require_once get_template_directory() . '/inc/integrations/ultrafact.php';
 require_once get_template_directory() . '/inc/docs.php';
 require_once get_template_directory() . '/inc/content-types.php';
 require_once get_template_directory() . '/inc/meta-boxes.php';
+require_once get_template_directory() . '/inc/home/content.php';
+require_once get_template_directory() . '/inc/home/icons.php';
+require_once get_template_directory() . '/inc/home/consult.php';
 
 require_once get_template_directory() . '/inc/elementor/location.php';
 require_once get_template_directory() . '/inc/elementor/globals.php';

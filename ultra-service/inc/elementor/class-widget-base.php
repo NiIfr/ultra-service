@@ -194,7 +194,7 @@ abstract class Ultra_Service_Widget_Base extends Widget_Base {
 				'label'     => __( 'رنگ عنوان', 'ultra-service' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
-					'{{WRAPPER}} .section-title, {{WRAPPER}} .hero-title, {{WRAPPER}} .cta-title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .section-title, {{WRAPPER}} .hero-title, {{WRAPPER}} .cta-title, {{WRAPPER}} .home-title, {{WRAPPER}} .home-hero-title, {{WRAPPER}} .page-hero-title' => 'color: {{VALUE}};',
 				),
 			)
 		);
@@ -203,7 +203,7 @@ abstract class Ultra_Service_Widget_Base extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			array(
 				'name'     => 'title_typography',
-				'selector' => '{{WRAPPER}} .section-title, {{WRAPPER}} .hero-title, {{WRAPPER}} .cta-title',
+				'selector' => '{{WRAPPER}} .section-title, {{WRAPPER}} .hero-title, {{WRAPPER}} .cta-title, {{WRAPPER}} .home-title, {{WRAPPER}} .home-hero-title, {{WRAPPER}} .page-hero-title',
 			)
 		);
 
@@ -237,7 +237,7 @@ abstract class Ultra_Service_Widget_Base extends Widget_Base {
 			)
 		);
 
-		$cards = '{{WRAPPER}} .service-card, {{WRAPPER}} .project-card, {{WRAPPER}} .testimonial-card';
+		$cards = '{{WRAPPER}} .service-card, {{WRAPPER}} .project-card, {{WRAPPER}} .testimonial-card, {{WRAPPER}} .home-service-card, {{WRAPPER}} .home-project-card, {{WRAPPER}} .home-plan, {{WRAPPER}} .home-testimonial, {{WRAPPER}} .home-blog-card, {{WRAPPER}} .home-form-card, {{WRAPPER}} .us-card';
 
 		$this->add_control(
 			'card_bg',

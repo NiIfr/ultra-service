@@ -19,14 +19,24 @@ final class Ultra_Service_Elementor {
 	 * Widget file => class name, relative to inc/elementor/widgets/.
 	 */
 	const WIDGETS = array(
-		'hero'         => 'Ultra_Service_Widget_Hero',
-		'services'     => 'Ultra_Service_Widget_Services',
-		'projects'     => 'Ultra_Service_Widget_Projects',
-		'testimonials' => 'Ultra_Service_Widget_Testimonials',
-		'clients'      => 'Ultra_Service_Widget_Clients',
-		'cta'          => 'Ultra_Service_Widget_Cta',
-		'calculator'   => 'Ultra_Service_Widget_Calculator',
-		'docs-search'  => 'Ultra_Service_Widget_Docs_Search',
+		'hero'              => 'Ultra_Service_Widget_Hero',
+		'services'          => 'Ultra_Service_Widget_Services',
+		'projects'          => 'Ultra_Service_Widget_Projects',
+		'testimonials'      => 'Ultra_Service_Widget_Testimonials',
+		'clients'           => 'Ultra_Service_Widget_Clients',
+		'cta'               => 'Ultra_Service_Widget_Cta',
+		'calculator'        => 'Ultra_Service_Widget_Calculator',
+		'docs-search'       => 'Ultra_Service_Widget_Docs_Search',
+		'home-hero'         => 'Ultra_Service_Widget_Home_Hero',
+		'home-brands'       => 'Ultra_Service_Widget_Home_Brands',
+		'home-services'     => 'Ultra_Service_Widget_Home_Services',
+		'home-projects'     => 'Ultra_Service_Widget_Home_Projects',
+		'home-why'          => 'Ultra_Service_Widget_Home_Why',
+		'home-pricing'      => 'Ultra_Service_Widget_Home_Pricing',
+		'home-promo'        => 'Ultra_Service_Widget_Home_Promo',
+		'home-testimonials' => 'Ultra_Service_Widget_Home_Testimonials',
+		'home-blog'         => 'Ultra_Service_Widget_Home_Blog',
+		'home-consult'      => 'Ultra_Service_Widget_Home_Consult',
 	);
 
 	public static function init() {
@@ -55,6 +65,7 @@ final class Ultra_Service_Elementor {
 		$dir = get_template_directory() . '/inc/elementor/';
 
 		require_once $dir . 'class-widget-base.php';
+		require_once $dir . 'widgets/class-widget-home-base.php';
 
 		foreach ( self::WIDGETS as $file => $class ) {
 			require_once $dir . 'widgets/class-widget-' . $file . '.php';
