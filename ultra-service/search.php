@@ -9,6 +9,7 @@ get_header();
 ?>
 
 <main id="primary" class="site-main">
+<?php if ( ! ultra_service_elementor_location( 'archive' ) ) : ?>
 	<div class="container section">
 		<header class="page-header">
 			<h1 class="page-title">
@@ -34,6 +35,7 @@ get_header();
 			<?php get_template_part( 'template-parts/content', 'none' ); ?>
 		<?php endif; ?>
 	</div>
+<?php endif; ?>
 </main>
 
 <?php

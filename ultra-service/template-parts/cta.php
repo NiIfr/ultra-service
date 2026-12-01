@@ -5,10 +5,19 @@
  * @package Ultra_Service
  */
 
-$title    = ultra_service_mod( 'cta_title' );
-$btn_text = ultra_service_mod( 'cta_button_text' );
-$phone    = ultra_service_mod( 'phone' );
-$href     = $phone ? ultra_service_phone_href() : ultra_service_mod( 'hero_button_url' );
+$phone = ultra_service_mod( 'phone' );
+$args  = wp_parse_args(
+	isset( $args ) ? $args : array(),
+	array(
+		'title'       => ultra_service_mod( 'cta_title' ),
+		'button_text' => ultra_service_mod( 'cta_button_text' ),
+		'button_url'  => $phone ? ultra_service_phone_href() : ultra_service_mod( 'hero_button_url' ),
+	)
+);
+
+$title    = $args['title'];
+$btn_text = $args['button_text'];
+$href     = $args['button_url'];
 ?>
 <section class="section cta" id="contact">
 	<div class="container cta-inner">

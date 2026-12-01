@@ -9,6 +9,7 @@ get_header();
 ?>
 
 <main id="primary" class="site-main">
+<?php if ( ! ultra_service_elementor_location( 'single' ) ) : ?>
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -27,6 +28,7 @@ get_header();
 		<?php
 	endwhile;
 	?>
+<?php endif; ?>
 </main>
 
 <?php

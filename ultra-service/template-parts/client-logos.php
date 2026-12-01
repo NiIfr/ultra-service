@@ -5,7 +5,15 @@
  * @package Ultra_Service
  */
 
-$clients = ultra_service_get_clients( 12 );
+$args = wp_parse_args(
+	isset( $args ) ? $args : array(),
+	array(
+		'title' => ultra_service_mod( 'clients_title' ),
+		'count' => 12,
+	)
+);
+
+$clients = ultra_service_get_clients( absint( $args['count'] ) );
 
 if ( ! $clients->have_posts() ) {
 	return;
@@ -13,7 +21,7 @@ if ( ! $clients->have_posts() ) {
 ?>
 <section class="section clients" id="clients">
 	<div class="container">
-		<h2 class="section-title"><?php echo esc_html( ultra_service_mod( 'clients_title' ) ); ?></h2>
+		<h2 class="section-title"><?php echo esc_html( $args['title'] ); ?></h2>
 
 		<ul class="clients-grid">
 			<?php

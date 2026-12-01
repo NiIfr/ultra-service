@@ -17,6 +17,7 @@
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'پرش به محتوا', 'ultra-service' ); ?></a>
 
+<?php if ( ! ultra_service_elementor_location( 'header' ) ) : ?>
 <header class="site-header">
 	<div class="container header-inner">
 		<div class="site-branding">
@@ -56,3 +57,4 @@
 		<?php endif; ?>
 	</div>
 </header>
+<?php endif; ?>

@@ -5,7 +5,15 @@
  * @package Ultra_Service
  */
 
-$testimonials = ultra_service_get_testimonials( 6 );
+$args = wp_parse_args(
+	isset( $args ) ? $args : array(),
+	array(
+		'title' => ultra_service_mod( 'testimonials_title' ),
+		'count' => 6,
+	)
+);
+
+$testimonials = ultra_service_get_testimonials( absint( $args['count'] ) );
 
 if ( ! $testimonials->have_posts() ) {
 	return;
@@ -13,7 +21,7 @@ if ( ! $testimonials->have_posts() ) {
 ?>
 <section class="section testimonials" id="testimonials">
 	<div class="container">
-		<h2 class="section-title"><?php echo esc_html( ultra_service_mod( 'testimonials_title' ) ); ?></h2>
+		<h2 class="section-title"><?php echo esc_html( $args['title'] ); ?></h2>
 
 		<div class="testimonials-grid">
 			<?php

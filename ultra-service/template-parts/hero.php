@@ -5,17 +5,30 @@
  * @package Ultra_Service
  */
 
-$title    = ultra_service_mod( 'hero_title' );
-$subtitle = ultra_service_mod( 'hero_subtitle' );
-$btn_text = ultra_service_mod( 'hero_button_text' );
-$btn_url  = ultra_service_mod( 'hero_button_url' );
-$calc_url = ultra_service_calculator_url();
+$args = wp_parse_args(
+	isset( $args ) ? $args : array(),
+	array(
+		'title'       => ultra_service_mod( 'hero_title' ),
+		'subtitle'    => ultra_service_mod( 'hero_subtitle' ),
+		'button_text' => ultra_service_mod( 'hero_button_text' ),
+		'button_url'  => ultra_service_mod( 'hero_button_url' ),
+		'show_calc'   => true,
+		'title_tag'   => 'h1',
+	)
+);
+
+$title     = $args['title'];
+$subtitle  = $args['subtitle'];
+$btn_text  = $args['button_text'];
+$btn_url   = $args['button_url'];
+$calc_url  = $args['show_calc'] ? ultra_service_calculator_url() : '';
+$title_tag = in_array( $args['title_tag'], array( 'h1', 'h2', 'h3', 'div' ), true ) ? $args['title_tag'] : 'h1';
 ?>
 <section class="hero section">
 	<div class="container hero-inner">
 		<div class="hero-content">
 			<?php if ( $title ) : ?>
-				<h1 class="hero-title"><?php echo esc_html( $title ); ?></h1>
+				<<?php echo esc_html( $title_tag ); ?> class="hero-title"><?php echo esc_html( $title ); ?></<?php echo esc_html( $title_tag ); ?>>
 			<?php endif; ?>
 
 			<?php if ( $subtitle ) : ?>

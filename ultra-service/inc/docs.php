@@ -474,19 +474,19 @@ function ultra_service_docs_breadcrumbs() {
 	echo '</ol></nav>';
 }
 
-function ultra_service_docs_assets() {
-	if ( ! ultra_service_is_docs() ) {
+function ultra_service_docs_register_assets() {
+	if ( ! ultra_service_docs_enabled() ) {
 		return;
 	}
 
-	wp_enqueue_style(
+	wp_register_style(
 		'ultra-service-docs',
 		get_template_directory_uri() . '/assets/css/docs.css',
 		array( 'ultra-service-main' ),
 		ULTRA_SERVICE_VERSION
 	);
 
-	wp_enqueue_script(
+	wp_register_script(
 		'ultra-service-docs',
 		get_template_directory_uri() . '/assets/js/docs.js',
 		array(),
@@ -511,6 +511,25 @@ function ultra_service_docs_assets() {
 		)
 	);
 }
+
+/**
+ * Enqueue the registered docs assets; used by docs pages and the Elementor search widget.
+ */
+function ultra_service_docs_enqueue_assets() {
+	if ( ! wp_style_is( 'ultra-service-docs', 'registered' ) ) {
+		return;
+	}
+
+	wp_enqueue_style( 'ultra-service-docs' );
+	wp_enqueue_script( 'ultra-service-docs' );
+}
+
+function ultra_service_docs_assets() {
+	if ( ultra_service_is_docs() ) {
+		ultra_service_docs_enqueue_assets();
+	}
+}
+add_action( 'wp_enqueue_scripts', 'ultra_service_docs_register_assets', 5 );
 add_action( 'wp_enqueue_scripts', 'ultra_service_docs_assets' );
 
 function ultra_service_docs_customize_register( $wp_customize ) {

@@ -6,6 +6,7 @@
  */
 ?>
 
+<?php if ( ! ultra_service_elementor_location( 'footer' ) ) : ?>
 <footer class="site-footer">
 	<div class="container footer-grid">
 		<div class="footer-widgets">
@@ -43,6 +44,7 @@
 		</div>
 	</div>
 </footer>
+<?php endif; ?>
 
 <?php wp_footer(); ?>
 </body>
