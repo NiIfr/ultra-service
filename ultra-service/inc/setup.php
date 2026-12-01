@@ -60,16 +60,9 @@ add_action( 'widgets_init', 'ultra_service_widgets_init' );
 
 function ultra_service_scripts() {
 	wp_enqueue_style(
-		'ultra-service-font',
-		'https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css',
-		array(),
-		null
-	);
-
-	wp_enqueue_style(
 		'ultra-service-main',
 		get_template_directory_uri() . '/assets/css/main.css',
-		array( 'ultra-service-font' ),
+		array(),
 		ULTRA_SERVICE_VERSION
 	);
 
@@ -78,10 +71,21 @@ function ultra_service_scripts() {
 		get_template_directory_uri() . '/assets/js/main.js',
 		array(),
 		ULTRA_SERVICE_VERSION,
-		true
+		array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		)
 	);
 }
 add_action( 'wp_enqueue_scripts', 'ultra_service_scripts' );
+
+function ultra_service_preload_font() {
+	printf(
+		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+		esc_url( get_template_directory_uri() . '/assets/fonts/Vazirmatn-Regular.woff2' )
+	);
+}
+add_action( 'wp_head', 'ultra_service_preload_font', 1 );
 
 function ultra_service_fallback_menu() {
 	echo '<ul id="primary-menu" class="menu">';

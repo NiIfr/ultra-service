@@ -21,6 +21,7 @@ require_once get_template_directory() . '/inc/content-types.php';
 require_once get_template_directory() . '/inc/meta-boxes.php';
 
 require_once get_template_directory() . '/inc/elementor/location.php';
+require_once get_template_directory() . '/inc/elementor/globals.php';
 
 if ( did_action( 'elementor/loaded' ) ) {
 	require_once get_template_directory() . '/inc/elementor/bootstrap.php';
