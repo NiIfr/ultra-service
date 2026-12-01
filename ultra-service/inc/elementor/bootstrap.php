@@ -37,6 +37,12 @@ final class Ultra_Service_Elementor {
 		'home-testimonials' => 'Ultra_Service_Widget_Home_Testimonials',
 		'home-blog'         => 'Ultra_Service_Widget_Home_Blog',
 		'home-consult'      => 'Ultra_Service_Widget_Home_Consult',
+		'services-hero'     => 'Ultra_Service_Widget_Services_Hero',
+		'services-catalog'  => 'Ultra_Service_Widget_Services_Catalog',
+		'services-process'  => 'Ultra_Service_Widget_Services_Process',
+		'services-stack'    => 'Ultra_Service_Widget_Services_Stack',
+		'services-faq'      => 'Ultra_Service_Widget_Services_Faq',
+		'services-cta'      => 'Ultra_Service_Widget_Services_Cta',
 	);
 
 	public static function init() {
@@ -66,6 +72,7 @@ final class Ultra_Service_Elementor {
 
 		require_once $dir . 'class-widget-base.php';
 		require_once $dir . 'widgets/class-widget-home-base.php';
+		require_once $dir . 'widgets/class-widget-page-base.php';
 
 		foreach ( self::WIDGETS as $file => $class ) {
 			require_once $dir . 'widgets/class-widget-' . $file . '.php';

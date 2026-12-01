@@ -73,6 +73,13 @@ function ultra_service_scripts() {
 		ULTRA_SERVICE_VERSION
 	);
 
+	wp_enqueue_style(
+		'ultra-service-pages',
+		get_template_directory_uri() . '/assets/css/pages.css',
+		array( 'ultra-service-home' ),
+		ULTRA_SERVICE_VERSION
+	);
+
 	wp_enqueue_script(
 		'ultra-service-main',
 		get_template_directory_uri() . '/assets/js/main.js',

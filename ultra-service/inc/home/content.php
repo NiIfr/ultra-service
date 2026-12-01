@@ -428,6 +428,42 @@ function ultra_service_home_label( $key ) {
 		'message_label'      => 'برچسب توضیحات',
 		'message_placeholder' => 'راهنمای توضیحات',
 		'submit_text'        => 'متن دکمه ارسال',
+		'step'               => 'شماره مرحله',
+		'question'           => 'سوال',
+		'answer'             => 'پاسخ',
+		'price'              => 'قیمت / تعرفه',
+		'delivery'           => 'زمان تحویل',
+		'checklist'          => 'موارد شامل‌شده (هر خط یک مورد)',
+		'metrics'            => 'شاخص‌ها',
+		'category'           => 'دسته‌بندی',
+		'challenge'          => 'چالش',
+		'solution'           => 'راهکار',
+		'subtitle'           => 'زیرعنوان',
+		'silver'             => 'پلن نقره‌ای',
+		'gold'               => 'پلن طلایی',
+		'diamond'            => 'پلن الماس',
+		'rows'               => 'ردیف‌های مقایسه',
+		'steps'              => 'مراحل',
+		'gateways'           => 'درگاه‌ها و روش‌های پرداخت',
+		'tags'               => 'برچسب‌ها (هر خط یک مورد)',
+		'email'              => 'ایمیل',
+		'phone'              => 'تلفن',
+		'brand_name'         => 'نام برند',
+		'brand_tagline'      => 'شعار برند',
+		'links'              => 'لینک‌ها',
+		'active'             => 'فعال',
+		'budget_options'     => 'بازه بودجه (هر خط یک گزینه)',
+		'addons_options'     => 'امکانات اضافه (هر خط یک گزینه)',
+		'email_label'        => 'برچسب ایمیل',
+		'subject_label'      => 'برچسب موضوع',
+		'subject_options'    => 'موضوعات (هر خط یک گزینه)',
+		'sla_title'          => 'عنوان ضمانت پاسخگویی',
+		'sla_text'           => 'متن ضمانت پاسخگویی',
+		'office_title'       => 'عنوان دفتر و همکاری',
+		'office_text'        => 'متن دفتر و همکاری',
+		'secondary_cta_text' => 'متن دکمه دوم',
+		'secondary_cta_url'  => 'لینک دکمه دوم',
+		'count'              => 'تعداد',
 	);
 
 	return isset( $labels[ $key ] ) ? $labels[ $key ] : $key;
@@ -440,7 +476,7 @@ function ultra_service_home_label( $key ) {
 function ultra_service_home_is_multiline( $key ) {
 	return in_array(
 		$key,
-		array( 'description', 'text', 'code', 'names', 'features', 'quote', 'type_options', 'method_options', 'message_placeholder', 'form_text', 'stat_text' ),
+		array( 'description', 'text', 'code', 'names', 'features', 'quote', 'type_options', 'method_options', 'message_placeholder', 'form_text', 'stat_text', 'checklist', 'answer', 'challenge', 'solution', 'tags', 'budget_options', 'addons_options', 'subject_options', 'sla_text', 'office_text' ),
 		true
 	);
 }

@@ -2,35 +2,23 @@
 /**
  * Archive template for the services custom post type.
  *
+ * Honors Elementor Theme Builder archive location when configured; otherwise
+ * renders the six WebLabs services sections (with live service posts when any exist).
+ *
  * @package Ultra_Service
  */
 
 get_header();
 ?>
 
-<main id="primary" class="site-main">
+<main id="primary" class="site-main page-services">
 <?php if ( ! ultra_service_elementor_location( 'archive' ) ) : ?>
-	<div class="container section">
-		<header class="page-header">
-			<?php the_archive_title( '<h1 class="page-title">', '</h1>' ); ?>
-			<?php the_archive_description( '<div class="archive-description">', '</div>' ); ?>
-		</header>
-
-		<?php if ( have_posts() ) : ?>
-			<div class="services-grid">
-				<?php
-				while ( have_posts() ) :
-					the_post();
-					get_template_part( 'template-parts/service-card' );
-				endwhile;
-				?>
-			</div>
-
-			<?php ultra_service_pagination(); ?>
-		<?php else : ?>
-			<?php get_template_part( 'template-parts/content', 'none' ); ?>
-		<?php endif; ?>
-	</div>
+	<?php
+	$sections = array( 'hero', 'catalog', 'process', 'stack', 'faq', 'cta' );
+	foreach ( $sections as $section ) {
+		get_template_part( 'template-parts/pages/services/' . $section );
+	}
+	?>
 <?php endif; ?>
 </main>
 
