@@ -1,0 +1,96 @@
+/* Theme overrides for the UltraFact calculator. Loaded after the plugin stylesheet. */
+
+.uf {
+	--uf-purple: var(--color-primary);
+	--uf-deep: var(--color-primary-dark);
+	--uf-orange: var(--color-accent);
+	--uf-peach: var(--color-accent-soft);
+	--uf-ink: var(--color-text);
+	--uf-cream: var(--color-cream);
+	--uf-blush: var(--color-blush);
+	--uf-line: var(--color-border);
+	--uf-soft: var(--color-bg-alt);
+	font-family: var(--font-base);
+	max-width: var(--container);
+	margin-inline: auto;
+	border-radius: var(--radius-lg);
+	font-variant-numeric: tabular-nums;
+}
+
+.uf-fields,
+.uf-summary {
+	border-radius: 22px;
+	border: 1px solid var(--color-border);
+}
+
+.uf .uf-summary {
+	top: calc(var(--header-height) + 16px);
+	box-shadow: var(--shadow);
+}
+
+.uf input,
+.uf textarea,
+.uf select {
+	min-height: 48px;
+	border-radius: var(--radius);
+}
+
+.uf textarea {
+	min-height: 120px;
+}
+
+.uf-button {
+	min-height: 48px;
+	color: var(--color-dark);
+	transition: transform 0.2s, filter 0.2s;
+}
+
+.uf-button:hover {
+	transform: translateY(-1px);
+}
+
+.uf-button-ghost,
+.uf-button-line {
+	color: #fff;
+}
+
+.uf-button:focus-visible,
+.uf-modal-close:focus-visible,
+.uf-choices label:focus-within,
+.uf-modes label:focus-within {
+	outline: 3px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+.uf-total {
+	letter-spacing: 0;
+}
+
+.uf-error,
+.uf-message:not(:empty) {
+	color: #ffd7cc;
+}
+
+.uf-fields .uf-error {
+	color: #b42318;
+}
+
+@media (max-width: 860px) {
+	.uf {
+		border-radius: var(--radius);
+	}
+
+	.uf .uf-summary {
+		top: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.uf-button {
+		transition: none;
+	}
+
+	.uf-button:hover {
+		transform: none;
+	}
+}
