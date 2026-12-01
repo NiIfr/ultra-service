@@ -59,6 +59,23 @@ abstract class Ultra_Service_Widget_Home_Base extends Ultra_Service_Widget_Base 
 	protected function add_schema_control( $target, $key, $default ) {
 		$label = ultra_service_home_label( $key );
 
+		if ( 'content_source' === $key ) {
+			$target->add_control(
+				$key,
+				array(
+					'label'   => $label,
+					'type'    => Controls_Manager::SELECT,
+					'options' => array(
+						'auto'   => __( 'خودکار (پست واقعی، وگرنه آیتم‌های ویجت)', 'ultra-service' ),
+						'posts'  => __( 'فقط پست‌های وردپرس', 'ultra-service' ),
+						'manual' => __( 'فقط آیتم‌های این ویجت', 'ultra-service' ),
+					),
+					'default' => is_string( $default ) && $default ? $default : 'auto',
+				)
+			);
+			return;
+		}
+
 		if ( is_bool( $default ) ) {
 			$target->add_control(
 				$key,
@@ -250,6 +267,10 @@ abstract class Ultra_Service_Widget_Home_Base extends Ultra_Service_Widget_Base 
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 		$args     = $this->extract_section_args( is_array( $settings ) ? $settings : array() );
+
+		if ( function_exists( 'ultra_service_mark_widget_args' ) ) {
+			$args = ultra_service_mark_widget_args( $args );
+		}
 
 		$this->render_part( $this->template_slug(), $args );
 	}

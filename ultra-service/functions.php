@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ULTRA_SERVICE_VERSION', '0.1.0' );
+define( 'ULTRA_SERVICE_VERSION', '0.2.0' );
 
 require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/post-types.php';
@@ -23,6 +23,7 @@ require_once get_template_directory() . '/inc/home/content.php';
 require_once get_template_directory() . '/inc/home/icons.php';
 require_once get_template_directory() . '/inc/home/consult.php';
 require_once get_template_directory() . '/inc/pages/helpers.php';
+require_once get_template_directory() . '/inc/content-source.php';
 require_once get_template_directory() . '/inc/pages/services.php';
 require_once get_template_directory() . '/inc/pages/projects.php';
 require_once get_template_directory() . '/inc/pages/order.php';

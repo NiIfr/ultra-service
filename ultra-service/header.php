@@ -51,7 +51,13 @@
 		</nav>
 
 		<?php if ( ultra_service_mod( 'hero_button_text' ) ) : ?>
-			<a class="btn btn-small header-cta" href="<?php echo esc_url( ultra_service_mod( 'hero_button_url' ) ); ?>">
+			<?php
+			$cta_url = ultra_service_mod( 'hero_button_url' );
+			if ( $cta_url && '#' !== $cta_url[0] && 0 !== strpos( $cta_url, 'http' ) ) {
+				$cta_url = home_url( $cta_url );
+			}
+			?>
+			<a class="btn btn-small header-cta" href="<?php echo esc_url( $cta_url ); ?>">
 				<?php echo esc_html( ultra_service_mod( 'hero_button_text' ) ); ?>
 			</a>
 		<?php endif; ?>

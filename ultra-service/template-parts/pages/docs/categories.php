@@ -2,8 +2,8 @@
 /**
  * Docs categories grid with optional live sidebar tree.
  *
- * Uses live `ultra_service_docs_groups()` when docs exist; otherwise renders
- * the six default documentation category cards.
+ * Uses live `ultra_service_docs_groups()` when docs exist; otherwise Elementor
+ * items or optional demo category cards.
  *
  * @package Ultra_Service
  */
@@ -12,9 +12,35 @@ if ( function_exists( 'ultra_service_docs_enqueue_assets' ) ) {
 	ultra_service_docs_enqueue_assets();
 }
 
-$c      = ultra_service_page_section( 'docs', 'categories', $args ?? array() );
+$args   = isset( $args ) && is_array( $args ) ? $args : array();
+$c      = ultra_service_page_section( 'docs', 'categories', $args );
 $groups = function_exists( 'ultra_service_docs_groups' ) ? ultra_service_docs_groups() : array();
-$items  = is_array( $c['items'] ) ? $c['items'] : array();
+$manual = is_array( $c['items'] ) ? $c['items'] : array();
+
+$source = isset( $c['content_source'] ) ? (string) $c['content_source'] : 'auto';
+if ( ! in_array( $source, array( 'auto', 'posts', 'manual' ), true ) ) {
+	$source = 'auto';
+}
+
+$use_live = false;
+$use_manual = false;
+$is_demo = false;
+
+if ( 'posts' === $source ) {
+	$use_live = (bool) $groups;
+} elseif ( 'manual' === $source ) {
+	$use_manual = (bool) $manual;
+	$is_demo    = $use_manual && ! ultra_service_args_from_widget( $c );
+} else {
+	if ( $groups ) {
+		$use_live = true;
+	} elseif ( ultra_service_args_from_widget( $c ) && $manual ) {
+		$use_manual = true;
+	} elseif ( ultra_service_use_demo_content() && $manual ) {
+		$use_manual = true;
+		$is_demo    = true;
+	}
+}
 ?>
 <section class="section" id="docs-categories">
 	<div class="container">
@@ -28,7 +54,9 @@ $items  = is_array( $c['items'] ) ? $c['items'] : array();
 			<?php endif; ?>
 		</header>
 
-		<?php if ( $groups ) : ?>
+		<?php ultra_service_demo_badge( $is_demo ); ?>
+
+		<?php if ( $use_live ) : ?>
 			<div class="us-docs-split">
 				<aside class="docs-sidebar">
 					<?php get_template_part( 'template-parts/docs-sidebar' ); ?>
@@ -66,9 +94,9 @@ $items  = is_array( $c['items'] ) ? $c['items'] : array();
 					<?php endforeach; ?>
 				</div>
 			</div>
-		<?php elseif ( $items ) : ?>
+		<?php elseif ( $use_manual ) : ?>
 			<div class="us-docs-grid">
-				<?php foreach ( $items as $item ) : ?>
+				<?php foreach ( $manual as $item ) : ?>
 					<?php $lines = ultra_service_home_lines( $item['checklist'] ?? '' ); ?>
 					<article class="us-card us-service-card">
 						<span class="home-service-icon"><?php echo ultra_service_icon( $item['icon'] ?? 'book' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
@@ -84,6 +112,15 @@ $items  = is_array( $c['items'] ) ? $c['items'] : array();
 					</article>
 				<?php endforeach; ?>
 			</div>
+		<?php else : ?>
+			<?php
+			ultra_service_empty_state(
+				__( 'هنوز مستندی منتشر نشده است', 'ultra-service' ),
+				__( 'یک نوشته در نوع «مستندات» منتشر کنید تا دسته‌ها و سایدبار به‌صورت خودکار ساخته شوند.', 'ultra-service' ),
+				__( 'افزودن مستند', 'ultra-service' ),
+				admin_url( 'post-new.php?post_type=ultra_doc' )
+			);
+			?>
 		<?php endif; ?>
 	</div>
 </section>
