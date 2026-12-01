@@ -19,11 +19,13 @@
 
 .uf-fields,
 .uf-summary {
-	border-radius: var(--radius-lg);
+	border-radius: 22px;
+	border: 1px solid var(--color-border);
 }
 
 .uf .uf-summary {
 	top: calc(var(--header-height) + 16px);
+	box-shadow: var(--shadow);
 }
 
 .uf input,

@@ -53,6 +53,10 @@ final class Ultra_Service_Elementor {
 		'order-guarantees'  => 'Ultra_Service_Widget_Order_Guarantees',
 		'order-form'        => 'Ultra_Service_Widget_Order_Form',
 		'order-faq'         => 'Ultra_Service_Widget_Order_Faq',
+		'calculator-hero'     => 'Ultra_Service_Widget_Calculator_Hero',
+		'calculator-gateways' => 'Ultra_Service_Widget_Calculator_Gateways',
+		'calculator-faq'      => 'Ultra_Service_Widget_Calculator_Faq',
+		'calculator-cta'      => 'Ultra_Service_Widget_Calculator_Cta',
 	);
 
 	public static function init() {

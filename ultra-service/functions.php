@@ -26,6 +26,7 @@ require_once get_template_directory() . '/inc/pages/helpers.php';
 require_once get_template_directory() . '/inc/pages/services.php';
 require_once get_template_directory() . '/inc/pages/projects.php';
 require_once get_template_directory() . '/inc/pages/order.php';
+require_once get_template_directory() . '/inc/pages/calculator.php';
 
 require_once get_template_directory() . '/inc/elementor/location.php';
 require_once get_template_directory() . '/inc/elementor/globals.php';
