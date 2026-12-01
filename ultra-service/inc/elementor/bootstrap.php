@@ -47,6 +47,12 @@ final class Ultra_Service_Elementor {
 		'projects-case'     => 'Ultra_Service_Widget_Projects_Case',
 		'projects-showcase' => 'Ultra_Service_Widget_Projects_Showcase',
 		'projects-cta'      => 'Ultra_Service_Widget_Projects_Cta',
+		'order-hero'        => 'Ultra_Service_Widget_Order_Hero',
+		'order-types'       => 'Ultra_Service_Widget_Order_Types',
+		'order-compare'     => 'Ultra_Service_Widget_Order_Compare',
+		'order-guarantees'  => 'Ultra_Service_Widget_Order_Guarantees',
+		'order-form'        => 'Ultra_Service_Widget_Order_Form',
+		'order-faq'         => 'Ultra_Service_Widget_Order_Faq',
 	);
 
 	public static function init() {
