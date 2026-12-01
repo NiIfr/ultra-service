@@ -15,23 +15,24 @@
 }
 
 :root {
-	--color-primary: #6f6aa3;
-	--color-primary-dark: #3e3c57;
-	--color-accent: #ff8f70;
-	--color-accent-soft: #ffa781;
-	--color-text: #1d1d1f;
-	--color-muted: #6b6575;
-	--color-bg: #ffffff;
-	--color-bg-alt: #f6f3fb;
-	--color-cream: #fff7f2;
+	--color-primary: #a33e1e;
+	--color-primary-dark: #131b2e;
+	--color-accent: #f47a55;
+	--color-accent-soft: #ffb59f;
+	--color-text: #131b2e;
+	--color-muted: #57423c;
+	--color-bg: #faf8ff;
+	--color-surface: #ffffff;
+	--color-bg-alt: #f2f3ff;
+	--color-cream: #fff2ee;
 	--color-blush: #ffe9df;
-	--color-border: #eadfd8;
-	--color-dark: #2a2940;
+	--color-border: #e2e7ff;
+	--color-dark: #131b2e;
 	--radius: 14px;
 	--radius-lg: 28px;
-	--shadow: 0 4px 18px rgba(62, 60, 87, 0.1);
+	--shadow: 0 12px 32px rgba(19, 27, 46, 0.08);
 	--header-height: 76px;
-	--container: 1160px;
+	--container: 1200px;
 	--font-base: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
 }
 
