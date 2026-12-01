@@ -24,7 +24,19 @@ function ultra_service_defaults() {
 		'phone'             => '',
 		'email'             => '',
 		'address'           => '',
+		'calc_enabled'      => '1',
+		'calc_page'         => '0',
+		'calc_form_id'      => '0',
+		'calc_button_text'  => __( 'محاسبه قیمت سایت', 'ultra-service' ),
 	);
+}
+
+/**
+ * @param string $key Key from ultra_service_defaults().
+ * @return bool
+ */
+function ultra_service_mod_bool( $key ) {
+	return rest_sanitize_boolean( ultra_service_mod( $key ) );
 }
 
 /**
