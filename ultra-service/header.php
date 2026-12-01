@@ -57,4 +57,5 @@
 		<?php endif; ?>
 	</div>
 </header>
+<?php get_template_part( 'template-parts/pages/aside/drawer' ); ?>
 <?php endif; ?>

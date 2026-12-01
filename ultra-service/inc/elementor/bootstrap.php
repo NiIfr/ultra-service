@@ -63,6 +63,7 @@ final class Ultra_Service_Elementor {
 		'contact-hero'        => 'Ultra_Service_Widget_Contact_Hero',
 		'contact-main'        => 'Ultra_Service_Widget_Contact_Main',
 		'contact-faq'         => 'Ultra_Service_Widget_Contact_Faq',
+		'aside-drawer'        => 'Ultra_Service_Widget_Aside_Drawer',
 	);
 
 	public static function init() {
