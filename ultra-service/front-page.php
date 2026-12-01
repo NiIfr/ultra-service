@@ -29,6 +29,9 @@ get_header();
 	?>
 
 	<?php get_template_part( 'template-parts/services-grid' ); ?>
+	<?php get_template_part( 'template-parts/projects-grid' ); ?>
+	<?php get_template_part( 'template-parts/testimonials' ); ?>
+	<?php get_template_part( 'template-parts/client-logos' ); ?>
 	<?php get_template_part( 'template-parts/cta' ); ?>
 </main>
 
