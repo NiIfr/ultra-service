@@ -43,6 +43,10 @@ final class Ultra_Service_Elementor {
 		'services-stack'    => 'Ultra_Service_Widget_Services_Stack',
 		'services-faq'      => 'Ultra_Service_Widget_Services_Faq',
 		'services-cta'      => 'Ultra_Service_Widget_Services_Cta',
+		'projects-hero'     => 'Ultra_Service_Widget_Projects_Hero',
+		'projects-case'     => 'Ultra_Service_Widget_Projects_Case',
+		'projects-showcase' => 'Ultra_Service_Widget_Projects_Showcase',
+		'projects-cta'      => 'Ultra_Service_Widget_Projects_Cta',
 	);
 
 	public static function init() {
