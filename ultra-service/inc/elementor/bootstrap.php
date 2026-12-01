@@ -57,6 +57,9 @@ final class Ultra_Service_Elementor {
 		'calculator-gateways' => 'Ultra_Service_Widget_Calculator_Gateways',
 		'calculator-faq'      => 'Ultra_Service_Widget_Calculator_Faq',
 		'calculator-cta'      => 'Ultra_Service_Widget_Calculator_Cta',
+		'docs-hero'           => 'Ultra_Service_Widget_Docs_Hero',
+		'docs-categories'     => 'Ultra_Service_Widget_Docs_Categories',
+		'docs-cta'            => 'Ultra_Service_Widget_Docs_Cta',
 	);
 
 	public static function init() {
