@@ -39,6 +39,7 @@ add_action( 'init', 'ultra_service_register_post_types' );
 
 function ultra_service_flush_rewrite_rules() {
 	ultra_service_register_post_types();
+	ultra_service_register_docs();
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'ultra_service_flush_rewrite_rules' );

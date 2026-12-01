@@ -16,3 +16,4 @@ require_once get_template_directory() . '/inc/post-types.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/template-tags.php';
 require_once get_template_directory() . '/inc/integrations/ultrafact.php';
+require_once get_template_directory() . '/inc/docs.php';

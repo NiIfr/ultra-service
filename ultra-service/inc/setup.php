@@ -89,5 +89,8 @@ function ultra_service_fallback_menu() {
 	if ( post_type_exists( 'service' ) ) {
 		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'service' ) ) . '">' . esc_html__( 'خدمات', 'ultra-service' ) . '</a></li>';
 	}
+	if ( post_type_exists( 'ultra_doc' ) ) {
+		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'ultra_doc' ) ) . '">' . esc_html__( 'مستندات', 'ultra-service' ) . '</a></li>';
+	}
 	echo '</ul>';
 }

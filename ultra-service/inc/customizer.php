@@ -28,6 +28,10 @@ function ultra_service_defaults() {
 		'calc_page'         => '0',
 		'calc_form_id'      => '0',
 		'calc_button_text'  => __( 'محاسبه قیمت سایت', 'ultra-service' ),
+		'docs_enabled'      => '1',
+		'docs_slug'         => 'docs',
+		'docs_title'        => __( 'مرکز راهنما و مستندات', 'ultra-service' ),
+		'docs_subtitle'     => __( 'پاسخ پرسش‌های رایج، آموزش‌ها و راهنمای استفاده از خدمات.', 'ultra-service' ),
 	);
 }
 
