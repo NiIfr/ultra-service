@@ -60,6 +60,9 @@ final class Ultra_Service_Elementor {
 		'docs-hero'           => 'Ultra_Service_Widget_Docs_Hero',
 		'docs-categories'     => 'Ultra_Service_Widget_Docs_Categories',
 		'docs-cta'            => 'Ultra_Service_Widget_Docs_Cta',
+		'contact-hero'        => 'Ultra_Service_Widget_Contact_Hero',
+		'contact-main'        => 'Ultra_Service_Widget_Contact_Main',
+		'contact-faq'         => 'Ultra_Service_Widget_Contact_Faq',
 	);
 
 	public static function init() {
