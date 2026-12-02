@@ -28,10 +28,10 @@ function ultra_service_home_content() {
 				array( 'text' => 'لود زیر ۱ ثانیه و سئو' ),
 				array( 'text' => 'پشتیبانی پایدار فنی' ),
 			),
-			'primary_text'     => 'شروع همکاری و مشاوره',
-			'primary_url'      => '#consult',
-			'secondary_text'   => 'مشاهده نمونه‌کارها',
-			'secondary_url'    => '#projects',
+			'primary_text'     => 'سایت خودت رو بساز',
+			'primary_url'      => '/calculator/',
+			'secondary_text'   => 'شروع همکاری و مشاوره',
+			'secondary_url'    => '#consult',
 			'code_title'       => 'WebLabs.CoreEngine.tsx',
 			'code'             => "// WebLabs High-Performance Architecture\nconst performanceScore = await benchmark(weblabsApp);\n> CoreWebVitals: 100/100 LCP & FID\n> SecurityAudit: PASSED (Strict Zero-Bloat)",
 			'stats'            => array(
@@ -360,7 +360,9 @@ function ultra_service_home_section( $key, $args = array() ) {
 		}
 	}
 
-	return $merged;
+	return function_exists( 'ultra_service_resolve_section_urls' )
+		? ultra_service_resolve_section_urls( $merged )
+		: $merged;
 }
 
 /**

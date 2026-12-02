@@ -43,7 +43,52 @@ function ultra_service_page_section( $page, $section, $args = array() ) {
 	$defaults = isset( $all[ $page ][ $section ] ) ? $all[ $page ][ $section ] : array();
 	$args     = is_array( $args ) ? $args : array();
 
-	return array_merge( $defaults, $args );
+	return ultra_service_resolve_section_urls( array_merge( $defaults, $args ) );
+}
+
+/**
+ * Rewrite known public URL fields onto configured calculator/contact/order pages.
+ *
+ * @param array<string, mixed> $section Section data.
+ * @return array<string, mixed>
+ */
+function ultra_service_resolve_section_urls( array $section ) {
+	if ( ! function_exists( 'ultra_service_resolve_public_url' ) ) {
+		return $section;
+	}
+
+	$url_keys = array(
+		'primary_url',
+		'secondary_url',
+		'button_url',
+		'secondary_cta_url',
+		'more_url',
+		'action_url',
+	);
+
+	foreach ( $url_keys as $key ) {
+		if ( isset( $section[ $key ] ) && is_string( $section[ $key ] ) ) {
+			$section[ $key ] = ultra_service_resolve_public_url( $section[ $key ] );
+		}
+	}
+
+	foreach ( array( 'items', 'links', 'contacts', 'plans' ) as $list_key ) {
+		if ( empty( $section[ $list_key ] ) || ! is_array( $section[ $list_key ] ) ) {
+			continue;
+		}
+		foreach ( $section[ $list_key ] as $i => $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+			foreach ( array( 'url', 'action_url', 'button_url', 'primary_url', 'secondary_url' ) as $key ) {
+				if ( isset( $row[ $key ] ) && is_string( $row[ $key ] ) ) {
+					$section[ $list_key ][ $i ][ $key ] = ultra_service_resolve_public_url( $row[ $key ] );
+				}
+			}
+		}
+	}
+
+	return $section;
 }
 
 /**

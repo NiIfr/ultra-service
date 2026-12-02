@@ -93,8 +93,8 @@ ultra_service_pages_registry(
 			'text'               => 'با مشاوره رایگان ۱۰ دقیقه‌ای، بهترین ترکیب امکانات متناسب با بودجه‌تان را پیشنهاد می‌دهیم تا هزینه اضافه نپردازید.',
 			'button_text'        => 'درخواست مشاوره رایگان',
 			'button_url'         => '/contact/',
-			'secondary_cta_text' => 'فرم سفارش اختصاصی',
-			'secondary_cta_url'  => '/order/',
+			'secondary_cta_text' => 'پیگیری سفارش با لینک پیامک',
+			'secondary_cta_url'  => '/order-status/',
 		),
 	)
 );

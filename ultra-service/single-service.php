@@ -38,6 +38,7 @@ get_header();
 	endwhile;
 	?>
 
+	<?php get_template_part( 'template-parts/pages/service-cta' ); ?>
 	<?php get_template_part( 'template-parts/cta' ); ?>
 <?php endif; ?>
 </main>

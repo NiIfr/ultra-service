@@ -47,15 +47,14 @@ class Ultra_Service_Widget_Calculator extends Ultra_Service_Widget_Base {
 	protected function render() {
 		$s = $this->get_settings_with_defaults();
 
-		if ( ! ultra_service_ultrafact_active() ) {
-			$this->render_empty_notice( __( 'افزونه «اولترا فکت» فعال نیست.', 'ultra-service' ) );
-			return;
-		}
-
 		wp_enqueue_style( 'ultra-service-ultrafact' );
 
 		echo '<div class="container calculator-widget">';
-		echo ultra_service_render_calculator( absint( $s['form_id'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin shortcode output.
+		if ( ultra_service_calculator_enabled() ) {
+			echo ultra_service_render_calculator( absint( $s['form_id'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin shortcode output.
+		} else {
+			echo ultra_service_calculator_unavailable_notice(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper.
+		}
 		echo '</div>';
 	}
 }
