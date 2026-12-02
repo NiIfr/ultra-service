@@ -18,10 +18,10 @@ ultra_service_pages_registry(
 			'title_highlight' => 'جهانی',
 			'title_end'       => '',
 			'description'     => 'از طراحی اختصاصی رابط کاربری تا پیاده‌سازی سامانه‌های فروشگاهی مقیاس‌پذیر، پلاگین‌های سفارشی وردپرس و معماری مدرن Next.js؛ هر خط کد با تمرکز بر سرعت، امنیت و نرخ تبدیل نوشته می‌شود.',
-			'primary_text'    => 'دریافت مشاوره و برآورد',
-			'primary_url'     => '/contact/',
-			'secondary_text'  => 'محاسبه آنلاین هزینه',
-			'secondary_url'   => '/calculator/',
+			'primary_text'    => 'سایت خودت رو بساز',
+			'primary_url'     => '/calculator/',
+			'secondary_text'  => 'دریافت مشاوره و برآورد',
+			'secondary_url'   => '/contact/',
 			'metrics'         => array(
 				array(
 					'icon'  => 'zap',
@@ -59,8 +59,8 @@ ultra_service_pages_registry(
 					'checklist'   => "طراحی اختصاصی UI/UX در فیگما\nکدنویسی استاندارد بدون افزونه‌های سنگین\nسازگار با موبایل و تبلت (Mobile-First)\nآموزش ویدیویی مدیریت کامل پنل",
 					'delivery'    => 'تحویل ۱۲ تا ۲۰ روز کاری',
 					'price'       => 'شروع از ۱۲ میلیون تومان',
-					'action_text' => 'سفارش طراحی سایت',
-					'action_url'  => '/order/',
+					'action_text' => 'سایت خودت رو بساز',
+					'action_url'  => '/calculator/',
 				),
 				array(
 					'icon'        => 'cart',
@@ -70,8 +70,8 @@ ultra_service_pages_registry(
 					'checklist'   => "اتصال به درگاه‌های بانکی و اقساطی\nفیلتر پیشرفته محصولات و جستجوی آنی\nاتصال پیامک، پست و سیستم انبارداری\nبهینه‌سازی مسیر خرید (Checkout CRO)",
 					'delivery'    => 'تحویل ۱۸ تا ۲۵ روز کاری',
 					'price'       => 'شروع از ۱۵ میلیون تومان',
-					'action_text' => 'سفارش فروشگاه اینترنتی',
-					'action_url'  => '/order/',
+					'action_text' => 'سایت خودت رو بساز',
+					'action_url'  => '/calculator/',
 				),
 				array(
 					'icon'        => 'gauge',
@@ -103,8 +103,8 @@ ultra_service_pages_registry(
 					'checklist'   => "تحلیل رفتار کاربر و معماری اطلاعات\nطراحی کامل دسکتاپ و موبایل در فیگما\nتعریف رنگ، تایپوگرافی و کامپوننت‌ها\nتحویل فایل لایه‌باز آماده پیاده‌سازی",
 					'delivery'    => 'تحویل ۷ تا ۱۴ روز کاری',
 					'price'       => 'شروع از ۸ میلیون تومان',
-					'action_text' => 'سفارش طراحی UI/UX',
-					'action_url'  => '/order/',
+					'action_text' => 'سایت خودت رو بساز',
+					'action_url'  => '/calculator/',
 				),
 				array(
 					'icon'        => 'shield',
@@ -181,11 +181,11 @@ ultra_service_pages_registry(
 		'cta'     => array(
 			'eyebrow'            => 'شروع پروژه با تیم فنی وب‌لبز',
 			'title'              => 'آماده ارتقای زیرساخت دیجیتال کسب‌وکارتان هستید؟',
-			'text'               => 'همین حالا می‌توانید هزینه پروژه را در فاکتورساز آنلاین برآورد کنید یا مستقیم با مهندسان ما مشاوره بگیرید.',
-			'button_text'        => 'درخواست مشاوره رایگان',
-			'button_url'         => '/contact/',
-			'secondary_cta_text' => 'فاکتورساز آنلاین و برآورد',
-			'secondary_cta_url'  => '/calculator/',
+			'text'               => 'همین حالا امکانات را در فاکتورساز انتخاب کنید، برآورد تومانی ببینید و پیش‌فاکتور بگیرید؛ یا مستقیم با مهندسان ما مشاوره کنید.',
+			'button_text'        => 'سایت خودت رو بساز',
+			'button_url'         => '/calculator/',
+			'secondary_cta_text' => 'درخواست مشاوره رایگان',
+			'secondary_cta_url'  => '/contact/',
 		),
 	)
 );

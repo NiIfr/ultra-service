@@ -3,8 +3,9 @@
  * Template Name: محاسبه قیمت
  * Template Post Type: page
  *
- * Full-width page that renders the WebLabs calculator hero, the untouched
- * UltraFact price calculator integration, payment gateways and FAQ.
+ * Primary «سایت خودت رو بساز» destination. Renders the calculator hero, the
+ * public UltraFact shortcode via ultra_service_render_calculator(), then
+ * gateways/FAQ. Editable page content and Elementor builds are preserved.
  *
  * @package Ultra_Service
  */
@@ -36,14 +37,8 @@ get_header();
 					<div class="us-calc-shell">
 						<?php if ( ultra_service_calculator_enabled() ) : ?>
 							<?php echo ultra_service_render_calculator(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin shortcode output. ?>
-						<?php elseif ( current_user_can( 'manage_options' ) ) : ?>
-							<p class="notice-inline">
-								<?php esc_html_e( 'ماشین‌حساب فعال نیست. افزونه «اولترا فکت» را فعال کنید و گزینه ماشین‌حساب را در بخش سفارشی‌سازی روشن بگذارید.', 'ultra-service' ); ?>
-							</p>
 						<?php else : ?>
-							<p class="notice-inline">
-								<?php esc_html_e( 'سیستم فاکتورساز آنلاین در حال به‌روزرسانی است. برای استعلام فوری قیمت از فرم مشاوره یا سفارش آنلاین استفاده کنید.', 'ultra-service' ); ?>
-							</p>
+							<?php echo ultra_service_calculator_unavailable_notice(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in helper. ?>
 						<?php endif; ?>
 					</div>
 				</div>

@@ -21,7 +21,8 @@ $title     = $args['title'];
 $subtitle  = $args['subtitle'];
 $btn_text  = $args['button_text'];
 $btn_url   = $args['button_url'];
-$calc_url  = $args['show_calc'] ? ultra_service_calculator_url() : '';
+$calc_url  = $args['show_calc'] ? ultra_service_build_site_url() : '';
+$btn_url   = function_exists( 'ultra_service_resolve_public_url' ) ? ultra_service_resolve_public_url( $btn_url ) : $btn_url;
 $title_tag = in_array( $args['title_tag'], array( 'h1', 'h2', 'h3', 'div' ), true ) ? $args['title_tag'] : 'h1';
 ?>
 <section class="hero section">
@@ -37,11 +38,11 @@ $title_tag = in_array( $args['title_tag'], array( 'h1', 'h2', 'h3', 'div' ), tru
 
 			<?php if ( $btn_text || $calc_url ) : ?>
 				<div class="hero-actions">
-					<?php if ( $btn_text ) : ?>
-						<a class="btn" href="<?php echo esc_url( $btn_url ); ?>"><?php echo esc_html( $btn_text ); ?></a>
-					<?php endif; ?>
 					<?php if ( $calc_url ) : ?>
-						<a class="btn btn-ghost" href="<?php echo esc_url( $calc_url ); ?>"><?php echo esc_html( ultra_service_mod( 'calc_button_text' ) ); ?></a>
+						<a class="btn" href="<?php echo esc_url( $calc_url ); ?>"><?php echo esc_html( ultra_service_build_site_label() ); ?></a>
+					<?php endif; ?>
+					<?php if ( $btn_text ) : ?>
+						<a class="btn btn-ghost" href="<?php echo esc_url( $btn_url ); ?>"><?php echo esc_html( $btn_text ); ?></a>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

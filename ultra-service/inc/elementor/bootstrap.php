@@ -26,6 +26,7 @@ final class Ultra_Service_Elementor {
 		'clients'           => 'Ultra_Service_Widget_Clients',
 		'cta'               => 'Ultra_Service_Widget_Cta',
 		'calculator'        => 'Ultra_Service_Widget_Calculator',
+		'order-status'      => 'Ultra_Service_Widget_Order_Status',
 		'docs-search'       => 'Ultra_Service_Widget_Docs_Search',
 		'home-hero'         => 'Ultra_Service_Widget_Home_Hero',
 		'home-brands'       => 'Ultra_Service_Widget_Home_Brands',
