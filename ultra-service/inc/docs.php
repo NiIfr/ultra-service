@@ -400,6 +400,50 @@ function ultra_service_docs_children( $parent_id ) {
 }
 
 /**
+ * Pick a stroke icon for a docs category/section title.
+ *
+ * @param string $name Category name.
+ * @return string Icon key for ultra_service_icon().
+ */
+function ultra_service_docs_category_icon( $name ) {
+	$name = function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) $name ) : strtolower( (string) $name );
+
+	$map = array(
+		'ووکامرس'   => 'cart',
+		'woocommerce' => 'cart',
+		'فروشگاه'   => 'cart',
+		'المنتور'   => 'puzzle',
+		'elementor' => 'puzzle',
+		'تنظیمات'   => 'gauge',
+		'ظاهر'      => 'palette',
+		'تایپوگرافی' => 'file-text',
+		'فونت'      => 'file-text',
+		'نصب'       => 'zap',
+		'راه'       => 'zap',
+		'معرفی'     => 'book',
+		'همگانی'    => 'layers',
+		'عمومی'     => 'layers',
+		'امنیت'     => 'shield',
+		'سرعت'      => 'timer',
+		'اینستا'    => 'sparkles',
+		'404'       => 'search',
+		'مطالب'     => 'file-text',
+		'پست'       => 'file-text',
+		'سفارش'     => 'credit-card',
+		'فاکتور'    => 'calculator',
+		'پرداخت'    => 'credit-card',
+	);
+
+	foreach ( $map as $needle => $icon ) {
+		if ( false !== strpos( $name, $needle ) ) {
+			return $icon;
+		}
+	}
+
+	return 'book';
+}
+
+/**
  * Level-1 products/themes for the docs archive.
  *
  * Root terms with children appear as products. Flat legacy terms (no children)

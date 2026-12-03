@@ -229,6 +229,95 @@
 		});
 	}
 
+	function activateTab(root, tab) {
+		var tabs = root.querySelectorAll('[role="tab"]');
+		var panels = root.querySelectorAll('[role="tabpanel"]');
+		var target = tab.getAttribute('aria-controls');
+
+		Array.prototype.forEach.call(tabs, function (item) {
+			var selected = item === tab;
+			item.setAttribute('aria-selected', selected ? 'true' : 'false');
+			item.tabIndex = selected ? 0 : -1;
+			item.classList.toggle('is-active', selected);
+		});
+
+		Array.prototype.forEach.call(panels, function (panel) {
+			var match = panel.id === target;
+			panel.hidden = !match;
+			panel.classList.toggle('is-active', match);
+		});
+
+		var slug = tab.getAttribute('data-docs-tab');
+		if (slug && window.history && window.history.replaceState) {
+			try {
+				var url = new URL(window.location.href);
+				url.searchParams.set('product', slug);
+				window.history.replaceState({}, '', url);
+			} catch (e) {
+				// Ignore URL API failures in older browsers.
+			}
+		}
+	}
+
+	function initTabs(root) {
+		var tabs = root.querySelectorAll('[role="tab"]');
+		if (!tabs.length) {
+			return;
+		}
+
+		Array.prototype.forEach.call(tabs, function (tab, index) {
+			tab.addEventListener('click', function () {
+				activateTab(root, tab);
+			});
+
+			tab.addEventListener('keydown', function (event) {
+				var key = event.key;
+				var next = null;
+
+				if (key === 'ArrowLeft' || key === 'ArrowRight') {
+					event.preventDefault();
+					var delta = key === 'ArrowLeft' ? 1 : -1; // RTL: Left moves forward.
+					next = tabs[(index + delta + tabs.length) % tabs.length];
+				} else if (key === 'Home') {
+					event.preventDefault();
+					next = tabs[0];
+				} else if (key === 'End') {
+					event.preventDefault();
+					next = tabs[tabs.length - 1];
+				}
+
+				if (next) {
+					next.focus();
+					activateTab(root, next);
+				}
+			});
+		});
+
+		var initial = null;
+		try {
+			var params = new URLSearchParams(window.location.search);
+			var wanted = params.get('product');
+			if (wanted) {
+				Array.prototype.some.call(tabs, function (candidate) {
+					if (candidate.getAttribute('data-docs-tab') === wanted) {
+						initial = candidate;
+						return true;
+					}
+					return false;
+				});
+			}
+		} catch (e) {
+			initial = null;
+		}
+
+		if (!initial) {
+			initial = root.querySelector('[role="tab"][aria-selected="true"]') || tabs[0];
+		}
+
+		activateTab(root, initial);
+	}
+
 	Array.prototype.forEach.call(document.querySelectorAll('[data-docs-search]'), initSearch);
+	Array.prototype.forEach.call(document.querySelectorAll('[data-docs-tabs]'), initTabs);
 	initToc();
 })();

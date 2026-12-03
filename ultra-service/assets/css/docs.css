@@ -96,6 +96,100 @@ html {
 	color: var(--color-muted);
 }
 
+/* Product tabs (Jet Tabs style) */
+.docs-tabs {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 22px;
+}
+
+.docs-tablist {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 6px;
+	border-radius: 16px;
+	background:
+		linear-gradient(180deg, rgba(19, 27, 46, 0.04), rgba(19, 27, 46, 0.02)),
+		#fff;
+	border: 1px solid var(--color-border);
+}
+
+.docs-tab {
+	appearance: none;
+	border: 0;
+	background: transparent;
+	color: var(--color-muted);
+	font: inherit;
+	font-weight: 700;
+	padding: 10px 16px;
+	border-radius: 12px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.docs-tab:hover,
+.docs-tab:focus-visible {
+	color: var(--color-dark);
+	background: rgba(163, 62, 30, 0.08);
+	outline: none;
+}
+
+.docs-tab[aria-selected='true'],
+.docs-tab.is-active {
+	color: #fff;
+	background: var(--color-primary-dark);
+	box-shadow: 0 8px 18px rgba(19, 27, 46, 0.16);
+}
+
+.docs-tab-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.5rem;
+	height: 1.5rem;
+	padding: 0 6px;
+	border-radius: 999px;
+	font-size: 0.75rem;
+	font-weight: 800;
+	background: rgba(255, 255, 255, 0.18);
+	color: inherit;
+}
+
+.docs-tab:not([aria-selected='true']) .docs-tab-count {
+	background: rgba(19, 27, 46, 0.08);
+	color: var(--color-dark);
+}
+
+.docs-tabpanel[hidden] {
+	display: none;
+}
+
+.docs-tabpanel {
+	animation: docs-tab-in 220ms ease;
+}
+
+@keyframes docs-tab-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.docs-tabpanel {
+		animation: none;
+	}
+}
+
 /* Product / section cards */
 .docs-categories {
 	display: grid;
@@ -191,6 +285,121 @@ html {
 
 .docs-product-direct {
 	margin-top: 12px;
+}
+
+/* Topic cards (level-2 sections with nested titles) */
+.docs-topic-card {
+	padding: 0;
+	background: #fff;
+	border: 1px solid var(--color-border);
+	border-radius: 18px;
+	box-shadow: var(--shadow);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	min-height: 100%;
+}
+
+.docs-topic-head {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 12px;
+	padding: 18px 18px 14px;
+	border-bottom: 1px solid var(--color-border);
+}
+
+.docs-topic-icon {
+	width: 42px;
+	height: 42px;
+	border-radius: 12px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--color-primary-dark);
+	background:
+		linear-gradient(160deg, rgba(163, 62, 30, 0.12), rgba(19, 27, 46, 0.06));
+}
+
+.docs-topic-icon .ui-icon {
+	width: 22px;
+	height: 22px;
+}
+
+.docs-topic-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 800;
+	color: var(--color-dark);
+}
+
+.docs-topic-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.docs-topic-title a:hover,
+.docs-topic-title a:focus-visible {
+	color: var(--color-primary-dark);
+}
+
+.docs-topic-count {
+	min-width: 1.7rem;
+	height: 1.7rem;
+	padding: 0 7px;
+	border-radius: 999px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--color-dark);
+	color: #fff;
+	font-size: 0.78rem;
+	font-weight: 800;
+}
+
+.docs-topic-list {
+	margin: 0;
+	padding: 10px 8px 14px;
+	list-style: none;
+}
+
+.docs-topic-list a {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	padding: 9px 10px;
+	border-radius: 12px;
+	color: var(--color-dark);
+	text-decoration: none;
+	line-height: 1.55;
+}
+
+.docs-topic-list a:hover,
+.docs-topic-list a:focus-visible {
+	background: rgba(163, 62, 30, 0.06);
+	color: var(--color-primary-dark);
+	outline: none;
+}
+
+.docs-topic-bullet {
+	width: 18px;
+	height: 18px;
+	margin-top: 2px;
+	flex: 0 0 auto;
+	border-radius: 999px;
+	border: 1.5px solid rgba(19, 27, 46, 0.28);
+	background:
+		radial-gradient(circle at center, var(--color-primary-dark) 0 35%, transparent 36%);
+}
+
+.docs-topic-label {
+	min-width: 0;
+}
+
+.docs-topic-more {
+	margin: 0 18px 16px;
+	font-weight: 700;
+	color: var(--color-primary-dark);
 }
 
 /* Layout */
@@ -305,6 +514,23 @@ html {
 
 	.docs-card {
 		padding: 20px;
+	}
+
+	.docs-tablist {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+		scrollbar-width: thin;
+	}
+
+	.docs-tab {
+		flex: 0 0 auto;
+		white-space: nowrap;
+	}
+
+	.docs-topic-head {
+		padding: 16px 14px 12px;
+		gap: 10px;
 	}
 }
 
