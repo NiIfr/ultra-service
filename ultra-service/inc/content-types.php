@@ -123,13 +123,61 @@ function ultra_service_register_content_types() {
 }
 add_action( 'init', 'ultra_service_register_content_types' );
 
+/**
+ * Expose project meta to REST so portfolio items can be created/edited via the API.
+ */
+function ultra_service_register_project_meta() {
+	$auth = static function () {
+		return current_user_can( 'edit_posts' );
+	};
+
+	register_post_meta(
+		'ultra_project',
+		'_ultra_project_url',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'auth_callback'     => $auth,
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+
+	register_post_meta(
+		'ultra_project',
+		'_ultra_project_year',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'auth_callback'     => $auth,
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+
+	register_post_meta(
+		'ultra_project',
+		'_ultra_project_sample',
+		array(
+			'type'              => 'string',
+			'single'            => true,
+			'show_in_rest'      => true,
+			'auth_callback'     => $auth,
+			'sanitize_callback' => static function ( $value ) {
+				return $value ? '1' : '';
+			},
+		)
+	);
+}
+add_action( 'init', 'ultra_service_register_project_meta' );
+
 function ultra_service_projects_pre_get_posts( $query ) {
 	if ( is_admin() || ! $query->is_main_query() ) {
 		return;
 	}
 
 	if ( $query->is_post_type_archive( 'ultra_project' ) || $query->is_tax( 'ultra_project_cat' ) ) {
-		$query->set( 'posts_per_page', 12 );
+		$query->set( 'posts_per_page', 48 );
 		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
 	}
 }

@@ -113,7 +113,7 @@ function ultra_service_home_content() {
 		'projects'     => array(
 			'eyebrow'         => 'نمونه‌کارهای مهندسی وب‌لبز',
 			'title'           => 'برخی از پروژه‌های اخیر و پیاده‌سازی‌شده',
-			'more_text'       => 'مشاهده آرشیو کامل',
+			'more_text'       => 'دیدن همه',
 			'more_url'        => '/projects/',
 			'content_source'  => 'auto',
 			'items'           => array(

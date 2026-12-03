@@ -9,7 +9,12 @@ $args = isset( $args ) && is_array( $args ) ? $args : array();
 $c    = ultra_service_home_section( 'projects', $args );
 $live = array();
 
-$query = ultra_service_get_projects( 4, false );
+// Prefer projects flagged as homepage samples; fall back to the latest few.
+$query = ultra_service_get_projects( 6, true );
+if ( ! $query->have_posts() ) {
+	$query = ultra_service_get_projects( 6, false );
+}
+
 if ( $query->have_posts() ) {
 	while ( $query->have_posts() ) {
 		$query->the_post();
@@ -27,8 +32,16 @@ if ( $query->have_posts() ) {
 	wp_reset_postdata();
 }
 
-$resolved = ultra_service_resolve_cards( $live, is_array( $c['items'] ) ? $c['items'] : array(), $c );
-$cards    = $resolved['cards'];
+$resolved  = ultra_service_resolve_cards( $live, is_array( $c['items'] ) ? $c['items'] : array(), $c );
+$cards     = $resolved['cards'];
+$more_text = $c['more_text'] ? $c['more_text'] : __( 'دیدن همه', 'ultra-service' );
+$more_url  = $c['more_url'];
+if ( ! $more_url || '#projects' === $more_url ) {
+	$more_url = get_post_type_archive_link( 'ultra_project' );
+}
+if ( ! $more_url ) {
+	$more_url = home_url( '/projects/' );
+}
 ?>
 <section class="section home-projects" id="projects">
 	<div class="container">
@@ -39,9 +52,7 @@ $cards    = $resolved['cards'];
 				<?php endif; ?>
 				<h2 class="home-title"><?php echo esc_html( $c['title'] ); ?></h2>
 			</div>
-			<?php if ( $c['more_text'] ) : ?>
-				<a class="btn home-btn-outline" href="<?php echo esc_url( $c['more_url'] ); ?>"><?php echo esc_html( $c['more_text'] ); ?> <span aria-hidden="true">←</span></a>
-			<?php endif; ?>
+			<a class="btn home-btn-outline" href="<?php echo esc_url( $more_url ); ?>"><?php echo esc_html( $more_text ); ?> <span aria-hidden="true">←</span></a>
 		</header>
 
 		<?php ultra_service_demo_badge( $resolved['is_demo'] ); ?>
