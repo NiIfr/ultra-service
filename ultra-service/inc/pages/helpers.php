@@ -64,6 +64,7 @@ function ultra_service_resolve_section_urls( array $section ) {
 		'secondary_cta_url',
 		'more_url',
 		'action_url',
+		'build_url',
 	);
 
 	foreach ( $url_keys as $key ) {
