@@ -1,5 +1,10 @@
 /* Theme overrides for the UltraFact calculator. Loaded after the plugin stylesheet. */
 
+.uf,
+.uf-result {
+	font-family: var(--font-base);
+}
+
 .uf {
 	--uf-purple: var(--color-primary);
 	--uf-deep: var(--color-primary-dark);
@@ -10,7 +15,6 @@
 	--uf-blush: var(--color-blush);
 	--uf-line: var(--color-border);
 	--uf-soft: var(--color-bg-alt);
-	font-family: var(--font-base);
 	max-width: var(--container);
 	margin-inline: auto;
 	border-radius: var(--radius-lg);
