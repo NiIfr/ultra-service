@@ -177,7 +177,7 @@ function ultra_service_projects_pre_get_posts( $query ) {
 	}
 
 	if ( $query->is_post_type_archive( 'ultra_project' ) || $query->is_tax( 'ultra_project_cat' ) ) {
-		$query->set( 'posts_per_page', 48 );
+		$query->set( 'posts_per_page', -1 );
 		$query->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'DESC' ) );
 	}
 }
@@ -236,14 +236,15 @@ function ultra_service_get_testimonials( $count = 6 ) {
 }
 
 /**
- * @param int  $count       Number of projects.
+ * @param int  $count        Number of projects; use -1 for all published projects.
  * @param bool $samples_only Only projects flagged as featured samples.
  * @return WP_Query
  */
 function ultra_service_get_projects( $count = 6, $samples_only = false ) {
-	$args = array(
+	$count = (int) $count;
+	$args  = array(
 		'post_type'      => 'ultra_project',
-		'posts_per_page' => absint( $count ),
+		'posts_per_page' => ( $count < 0 ) ? -1 : absint( $count ),
 		'orderby'        => array(
 			'menu_order' => 'ASC',
 			'date'       => 'DESC',

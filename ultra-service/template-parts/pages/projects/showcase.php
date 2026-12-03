@@ -13,7 +13,7 @@ $live_tax = array();
 $current  = function_exists( 'is_tax' ) && is_tax( 'ultra_project_cat' ) ? (int) get_queried_object_id() : 0;
 
 if ( function_exists( 'ultra_service_get_projects' ) ) {
-	$query = ultra_service_get_projects( 48, false );
+	$query = ultra_service_get_projects( -1, false );
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
