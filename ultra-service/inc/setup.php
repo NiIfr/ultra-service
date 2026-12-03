@@ -96,7 +96,7 @@ add_action( 'wp_enqueue_scripts', 'ultra_service_scripts' );
 function ultra_service_preload_font() {
 	printf(
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-		esc_url( get_template_directory_uri() . '/assets/fonts/Vazirmatn-Regular.woff2' )
+		esc_url( get_template_directory_uri() . '/assets/fonts/YekanBakhFaNum-VF.woff2' )
 	);
 }
 add_action( 'wp_head', 'ultra_service_preload_font', 1 );

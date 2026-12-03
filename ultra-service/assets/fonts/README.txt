@@ -1,2 +1,5 @@
-Vazirmatn v33 by Saber Rastikerdar, licensed under the SIL Open Font License 1.1.
-https://github.com/rastikerdar/vazirmatn
+Active theme font: Yekan Bakh FaNum (variable).
+Files: YekanBakhFaNum-VF.woff2, YekanBakhFaNum-VF.woff
+
+Legacy Vazirmatn woff2 files remain in this folder but are no longer referenced
+by the theme stylesheet or font preload.
