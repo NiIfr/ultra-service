@@ -96,7 +96,7 @@ html {
 	color: var(--color-muted);
 }
 
-/* Category cards */
+/* Product / section cards */
 .docs-categories {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -109,9 +109,34 @@ html {
 	border: 1px solid var(--color-border);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.docs-product-card {
+	min-height: 100%;
+	background:
+		linear-gradient(180deg, rgba(163, 62, 30, 0.04), transparent 42%),
+		#fff;
+}
+
+.docs-section-card {
+	background:
+		linear-gradient(180deg, rgba(19, 27, 46, 0.03), transparent 40%),
+		#fff;
+}
+
+.docs-card-kicker {
+	margin: 0;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	color: var(--color-primary);
 }
 
 .docs-card-title {
+	margin: 0;
 	font-size: 1.2rem;
 }
 
@@ -120,22 +145,52 @@ html {
 }
 
 .docs-card-desc {
+	margin: 0;
 	color: var(--color-muted);
 	font-size: 0.95rem;
 }
 
+.docs-card-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--color-muted);
+	font-size: 0.85rem;
+}
+
 .docs-card-list {
-	margin: 0 0 12px;
+	margin: 0 0 4px;
 	padding: 0;
 	list-style: none;
 }
 
 .docs-card-list li + li {
-	margin-top: 6px;
+	margin-top: 8px;
+}
+
+.docs-card-sublist {
+	display: block;
+	margin-top: 2px;
+	color: var(--color-muted);
+	font-size: 0.85rem;
+	line-height: 1.5;
 }
 
 .docs-card-more {
+	margin-top: auto;
 	font-weight: 700;
+}
+
+.docs-section-title {
+	margin: 32px 0 8px;
+	font-size: 1.15rem;
+}
+
+.docs-product-direct {
+	margin-top: 12px;
 }
 
 /* Layout */
@@ -164,23 +219,53 @@ html {
 	margin-bottom: 16px;
 }
 
-/* Navigation tree */
+/* Navigation tree: product → section → article */
 .docs-nav-group {
 	margin-bottom: 8px;
 }
 
-.docs-nav-group summary {
+.docs-nav-product > summary {
 	cursor: pointer;
-	padding: 6px 0;
-	font-weight: 700;
+	padding: 8px 0;
+	font-weight: 800;
 	color: var(--color-dark);
+	font-size: 0.98rem;
 }
 
-.docs-nav-group ul {
+.docs-nav-section {
+	margin: 4px 0 4px 8px;
+}
+
+.docs-nav-section > summary {
+	cursor: pointer;
+	padding: 5px 0;
+	font-weight: 700;
+	color: var(--color-dark);
+	font-size: 0.92rem;
+}
+
+.docs-nav-overview {
+	margin: 0 0 6px;
+	padding-inline-start: 14px;
+	font-size: 0.85rem;
+}
+
+.docs-nav-overview a,
+.docs-nav-overview-item a {
+	color: var(--color-primary-dark);
+	font-weight: 600;
+}
+
+.docs-nav-group ul,
+.docs-nav-direct {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 	border-inline-start: 2px solid var(--color-border);
+}
+
+.docs-nav-direct {
+	margin-top: 6px;
 }
 
 .docs-nav-group li a {
@@ -211,6 +296,16 @@ html {
 
 .docs-depth-3 a {
 	padding-inline-start: 56px;
+}
+
+@media (max-width: 860px) {
+	.docs-categories {
+		grid-template-columns: 1fr;
+	}
+
+	.docs-card {
+		padding: 20px;
+	}
 }
 
 /* Breadcrumbs */

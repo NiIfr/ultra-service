@@ -28,10 +28,10 @@ function ultra_service_home_content() {
 				array( 'text' => 'لود زیر ۱ ثانیه و سئو' ),
 				array( 'text' => 'پشتیبانی پایدار فنی' ),
 			),
-			'primary_text'     => 'شروع همکاری و مشاوره',
-			'primary_url'      => '#consult',
-			'secondary_text'   => 'مشاهده نمونه‌کارها',
-			'secondary_url'    => '#projects',
+			'primary_text'     => 'سایت خودت رو بساز',
+			'primary_url'      => '/calculator/',
+			'secondary_text'   => 'شروع همکاری و مشاوره',
+			'secondary_url'    => '#consult',
 			'code_title'       => 'WebLabs.CoreEngine.tsx',
 			'code'             => "// WebLabs High-Performance Architecture\nconst performanceScore = await benchmark(weblabsApp);\n> CoreWebVitals: 100/100 LCP & FID\n> SecurityAudit: PASSED (Strict Zero-Bloat)",
 			'stats'            => array(
@@ -48,16 +48,18 @@ function ultra_service_home_content() {
 			'experience_badge' => 'فعال',
 		),
 		'brands'       => array(
-			'title' => 'برندهایی که به تخصص وب‌لبز اعتماد کردند:',
-			'names' => "تهران جم\nشیدی دولز\nکیارش نادری\nاولترا مارکت\nخراز خونه\nراز باکس",
+			'title'          => 'برندهایی که به تخصص وب‌لبز اعتماد کردند:',
+			'content_source' => 'auto',
+			'names'          => "تهران جم\nشیدی دولز\nکیارش نادری\nاولترا مارکت\nخراز خونه\nراز باکس",
 		),
 		'services'     => array(
-			'eyebrow'     => 'خدمات آژانس تخصصی وب‌لبز',
-			'title'       => 'ارکان شش‌گانه خدمات مهندسی وب‌لبز',
-			'description' => 'ما با بهره‌گیری از تکنولوژی‌های روز و معماری استاندارد نرم‌افزار، زیرساختی مطمئن جهت فروش و رشد دیجیتال شما فراهم می‌سازیم.',
-			'more_text'   => 'مشاهده تمامی خدمات',
-			'more_url'    => '/services/',
-			'items'       => array(
+			'eyebrow'         => 'خدمات آژانس تخصصی وب‌لبز',
+			'title'           => 'ارکان شش‌گانه خدمات مهندسی وب‌لبز',
+			'description'     => 'ما با بهره‌گیری از تکنولوژی‌های روز و معماری استاندارد نرم‌افزار، زیرساختی مطمئن جهت فروش و رشد دیجیتال شما فراهم می‌سازیم.',
+			'more_text'       => 'مشاهده تمامی خدمات',
+			'more_url'        => '/services/',
+			'content_source'  => 'auto',
+			'items'           => array(
 				array(
 					'icon'        => 'monitor',
 					'title'       => 'طراحی سایت اختصاصی و مدرن',
@@ -109,11 +111,12 @@ function ultra_service_home_content() {
 			),
 		),
 		'projects'     => array(
-			'eyebrow'   => 'نمونه‌کارهای مهندسی وب‌لبز',
-			'title'     => 'برخی از پروژه‌های اخیر و پیاده‌سازی‌شده',
-			'more_text' => 'مشاهده آرشیو کامل',
-			'more_url'  => '/projects/',
-			'items'     => array(
+			'eyebrow'         => 'نمونه‌کارهای مهندسی وب‌لبز',
+			'title'           => 'برخی از پروژه‌های اخیر و پیاده‌سازی‌شده',
+			'more_text'       => 'مشاهده آرشیو کامل',
+			'more_url'        => '/projects/',
+			'content_source'  => 'auto',
+			'items'           => array(
 				array(
 					'title' => 'پلتفرم اولترا پت (Ultra Pet)',
 					'tag'   => 'فروشگاهی',
@@ -233,9 +236,10 @@ function ultra_service_home_content() {
 			'button_url'  => '#consult',
 		),
 		'testimonials' => array(
-			'eyebrow' => 'نظرات کارفرمایان',
-			'title'   => 'آنچه مشتریان درباره همکاری با وب‌لبز می‌گویند',
-			'items'   => array(
+			'eyebrow'         => 'نظرات کارفرمایان',
+			'title'           => 'آنچه مشتریان درباره همکاری با وب‌لبز می‌گویند',
+			'content_source'  => 'auto',
+			'items'           => array(
 				array(
 					'name'     => 'کیارش نادری',
 					'role'     => 'مدرس و مشاور کسب‌وکار',
@@ -263,11 +267,12 @@ function ultra_service_home_content() {
 			),
 		),
 		'blog'         => array(
-			'eyebrow'   => 'دانش فنی و مقالات تخصصی',
-			'title'     => 'جدیدترین مقالات و آموزش‌های وب‌لبز',
-			'more_text' => 'مشاهده تمامی مقالات',
-			'more_url'  => '/blog/',
-			'items'     => array(
+			'eyebrow'         => 'دانش فنی و مقالات تخصصی',
+			'title'           => 'جدیدترین مقالات و آموزش‌های وب‌لبز',
+			'more_text'       => 'مشاهده تمامی مقالات',
+			'more_url'        => '/blog/',
+			'content_source'  => 'auto',
+			'items'           => array(
 				array(
 					'title' => 'چگونه لود سایت را زیر ۱ ثانیه نگه داریم؟ راهنمای Core Web Vitals',
 					'tag'   => 'سئو و پرفورمنس',
@@ -322,6 +327,11 @@ function ultra_service_home_content() {
 			'message_label'     => 'توضیحات و اهداف کلی پروژه (اختیاری)',
 			'message_placeholder' => 'توضیحاتی درباره پروژه، نمونه سایت‌های مدنظرتان یا بودجه تقریبی بنویسید.',
 			'submit_text'       => 'ثبت نهایی و دریافت مشاوره رایگان',
+			'build_eyebrow'     => 'مسیر سریع‌تر بدون انتظار مشاوره',
+			'build_title'       => 'سایت خودت رو بساز',
+			'build_text'        => 'امکانات را خودت انتخاب کن، برآورد تومانی ببین و همان‌جا پیش‌فاکتور بگیر.',
+			'build_button'      => 'مشاهده قیمت و ساخت سایت',
+			'build_url'         => '/calculator/',
 		),
 	);
 }
@@ -337,8 +347,27 @@ function ultra_service_home_section( $key, $args = array() ) {
 	$content  = ultra_service_home_content();
 	$defaults = isset( $content[ $key ] ) ? $content[ $key ] : array();
 	$args     = is_array( $args ) ? $args : array();
+	$merged   = array_merge( $defaults, $args );
 
-	return array_merge( $defaults, $args );
+	// Customizer titles apply on the PHP template path only (Elementor owns its copy).
+	if ( empty( $args['_from_widget'] ) && function_exists( 'ultra_service_mod' ) ) {
+		$map = array(
+			'services'     => 'services_title',
+			'projects'     => 'projects_title',
+			'testimonials' => 'testimonials_title',
+			'brands'       => 'clients_title',
+		);
+		if ( isset( $map[ $key ] ) && ! array_key_exists( 'title', $args ) ) {
+			$mod_title = ultra_service_mod( $map[ $key ] );
+			if ( $mod_title ) {
+				$merged['title'] = $mod_title;
+			}
+		}
+	}
+
+	return function_exists( 'ultra_service_resolve_section_urls' )
+		? ultra_service_resolve_section_urls( $merged )
+		: $merged;
 }
 
 /**
@@ -390,6 +419,7 @@ function ultra_service_home_label( $key ) {
 		'more_text'          => 'متن لینک مشاهده همه',
 		'more_url'           => 'لینک مشاهده همه',
 		'items'              => 'موارد',
+		'content_source'     => 'منبع داده لیست',
 		'icon'               => 'آیکون',
 		'action_text'        => 'متن لینک کارت',
 		'action_url'         => 'لینک کارت',
@@ -427,6 +457,11 @@ function ultra_service_home_label( $key ) {
 		'method_options'     => 'گزینه‌های روش ارتباط (هر خط یک گزینه)',
 		'message_label'      => 'برچسب توضیحات',
 		'message_placeholder' => 'راهنمای توضیحات',
+		'build_eyebrow'      => 'تیتر کوچک بنر ساخت سایت',
+		'build_title'        => 'عنوان بنر ساخت سایت',
+		'build_text'         => 'متن بنر ساخت سایت',
+		'build_button'       => 'متن دکمه ساخت سایت',
+		'build_url'          => 'لینک ساخت سایت / ماشین‌حساب',
 		'submit_text'        => 'متن دکمه ارسال',
 		'step'               => 'شماره مرحله',
 		'question'           => 'سوال',

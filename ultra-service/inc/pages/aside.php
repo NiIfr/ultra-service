@@ -28,8 +28,8 @@ ultra_service_pages_registry(
 				),
 				array(
 					'icon'  => 'sparkles',
-					'label' => 'سفارش طراحی سایت',
-					'url'   => '/order/',
+					'label' => 'سایت خودت رو بساز',
+					'url'   => '/calculator/',
 				),
 				array(
 					'icon'  => 'briefcase',
@@ -43,8 +43,8 @@ ultra_service_pages_registry(
 				),
 				array(
 					'icon'  => 'calculator',
-					'label' => 'فاکتورساز آنلاین',
-					'url'   => '/calculator/',
+					'label' => 'سفارش طراحی سایت',
+					'url'   => '/order/',
 				),
 				array(
 					'icon'  => 'phone',
@@ -52,10 +52,10 @@ ultra_service_pages_registry(
 					'url'   => '/contact/',
 				),
 			),
-			'primary_text'   => 'شروع همکاری و مشاوره',
-			'primary_url'    => '/contact/',
-			'secondary_text' => 'فاکتورساز آنلاین و برآورد',
-			'secondary_url'  => '/calculator/',
+			'primary_text'   => 'سایت خودت رو بساز',
+			'primary_url'    => '/calculator/',
+			'secondary_text' => 'شروع همکاری و مشاوره',
+			'secondary_url'  => '/contact/',
 			'phone'          => '0930-082-2695',
 			'email'          => 'weblabs.ir@gmail.com',
 		),

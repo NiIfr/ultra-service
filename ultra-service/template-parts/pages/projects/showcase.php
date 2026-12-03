@@ -1,13 +1,14 @@
 <?php
 /**
- * Filterable portfolio grid. Uses live `ultra_project` posts & `ultra_project_cat`
- * taxonomy when present, otherwise renders filterable design defaults.
+ * Filterable portfolio grid. Prefers live `ultra_project` posts; otherwise
+ * Elementor items or optional demo defaults.
  *
  * @package Ultra_Service
  */
 
-$c        = ultra_service_page_section( 'projects', 'showcase', $args ?? array() );
-$cards    = array();
+$args     = isset( $args ) && is_array( $args ) ? $args : array();
+$c        = ultra_service_page_section( 'projects', 'showcase', $args );
+$live     = array();
 $live_tax = array();
 $current  = function_exists( 'is_tax' ) && is_tax( 'ultra_project_cat' ) ? (int) get_queried_object_id() : 0;
 
@@ -16,9 +17,9 @@ if ( function_exists( 'ultra_service_get_projects' ) ) {
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
-			$terms   = get_the_terms( get_the_ID(), 'ultra_project_cat' );
-			$cat     = is_array( $terms ) && $terms ? $terms[0]->name : __( 'سایر', 'ultra-service' );
-			$cards[] = array(
+			$terms  = get_the_terms( get_the_ID(), 'ultra_project_cat' );
+			$cat    = is_array( $terms ) && $terms ? $terms[0]->name : __( 'سایر', 'ultra-service' );
+			$live[] = array(
 				'title'    => get_the_title(),
 				'category' => $cat,
 				'meta'     => (string) get_post_meta( get_the_ID(), '_ultra_project_year', true ),
@@ -42,22 +43,9 @@ if ( function_exists( 'ultra_service_get_projects' ) ) {
 	}
 }
 
-$use_client_filter = false;
-if ( ! $cards && is_array( $c['items'] ) ) {
-	$use_client_filter = true;
-	foreach ( $c['items'] as $item ) {
-		$cards[] = array_merge(
-			array(
-				'category' => '',
-				'meta'     => '',
-				'stack'    => '',
-				'url'      => '#',
-				'thumb'    => '',
-			),
-			$item
-		);
-	}
-}
+$resolved          = ultra_service_resolve_cards( $live, is_array( $c['items'] ) ? $c['items'] : array(), $c );
+$cards             = $resolved['cards'];
+$use_client_filter = ( 'demo' === $resolved['source'] || 'manual' === $resolved['source'] ) && ! $live_tax;
 
 $filter_cats = array();
 foreach ( $cards as $card ) {
@@ -78,6 +66,8 @@ foreach ( $cards as $card ) {
 			<?php endif; ?>
 		</header>
 
+		<?php ultra_service_demo_badge( $resolved['is_demo'] ); ?>
+
 		<?php if ( $live_tax ) : ?>
 			<nav class="us-filter-bar" aria-label="<?php esc_attr_e( 'دسته‌بندی پروژه‌ها', 'ultra-service' ); ?>">
 				<a class="us-filter-btn<?php echo $current ? '' : ' is-active'; ?>" href="<?php echo esc_url( get_post_type_archive_link( 'ultra_project' ) ); ?>"<?php echo $current ? '' : ' aria-current="page"'; ?>><?php esc_html_e( 'همه پروژه‌ها', 'ultra-service' ); ?></a>
@@ -97,6 +87,19 @@ foreach ( $cards as $card ) {
 		<?php if ( $cards ) : ?>
 			<div class="home-project-grid" data-us-filter-list="projects">
 				<?php foreach ( $cards as $card ) : ?>
+					<?php
+					$card = array_merge(
+						array(
+							'category' => '',
+							'meta'     => '',
+							'stack'    => '',
+							'url'      => '#',
+							'thumb'    => '',
+							'text'     => '',
+						),
+						$card
+					);
+					?>
 					<article class="home-project-card us-project-card" data-us-category="<?php echo esc_attr( $card['category'] ); ?>">
 						<a class="home-project-thumb" href="<?php echo esc_url( $card['url'] ); ?>" tabindex="-1" aria-hidden="true">
 							<?php if ( $card['thumb'] ) : ?>
@@ -121,6 +124,15 @@ foreach ( $cards as $card ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
+		<?php else : ?>
+			<?php
+			ultra_service_empty_state(
+				__( 'هنوز پروژه‌ای منتشر نشده است', 'ultra-service' ),
+				__( 'از بخش «پروژه‌ها» در پیشخوان یک نمونه‌کار اضافه کنید، یا ویجت آرشیو پروژه‌ها را در المنتور با آیتم‌های دستی پر کنید.', 'ultra-service' ),
+				__( 'افزودن پروژه', 'ultra-service' ),
+				admin_url( 'post-new.php?post_type=ultra_project' )
+			);
+			?>
 		<?php endif; ?>
 	</div>
 </section>

@@ -1,2 +1,4 @@
-Yekan Bakh FaNum variable font. The theme loads this file as --font-base.
-Ultra Fact inherits that family and does not keep a second copy.
+Active theme font: YekanBakhFaNum (variable).
+Files: YekanBakhFaNum-VF.woff2, YekanBakhFaNum-VF.woff
+
+UltraFact calculator and payment result inherit --font-base from the theme.

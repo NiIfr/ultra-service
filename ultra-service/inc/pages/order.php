@@ -18,10 +18,10 @@ ultra_service_pages_registry(
 			'title_highlight' => 'ضمانت سرعت و فروش',
 			'title_end'       => '',
 			'description'     => 'از ایده و وایرفریم فیگما تا کدنویسی تمیز و تحویل نهایی؛ وب‌سایت کسب‌وکار شما را بدون قالب‌های سنگین، آماده رقابت در صفحه اول گوگل و فروش آنلاین می‌سازیم.',
-			'primary_text'    => 'ثبت سفارش آنلاین',
-			'primary_url'     => '#order-form',
-			'secondary_text'  => 'محاسبه آنلاین در فاکتورساز',
-			'secondary_url'   => '/calculator/',
+			'primary_text'    => 'سایت خودت رو بساز',
+			'primary_url'     => '/calculator/',
+			'secondary_text'  => 'فرم مشاوره و بریف پروژه',
+			'secondary_url'   => '#order-form',
 			'metrics'         => array(
 				array(
 					'icon'  => 'file-text',

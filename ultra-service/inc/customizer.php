@@ -17,24 +17,27 @@ function ultra_service_defaults() {
 		'hero_title'        => __( 'خدمات حرفه‌ای برای کسب‌وکار شما', 'ultra-service' ),
 		'hero_subtitle'     => __( 'راهکارهای کاربردی و قابل اعتماد، با تیمی متعهد در کنار شما.', 'ultra-service' ),
 		'hero_button_text'  => __( 'درخواست مشاوره', 'ultra-service' ),
-		'hero_button_url'   => '#contact',
-		'services_title'    => __( 'خدمات ما', 'ultra-service' ),
-		'projects_title'    => __( 'نمونه‌کارهای ما', 'ultra-service' ),
+		'hero_button_url'    => '/#consult',
+		'services_title'     => __( 'خدمات ما', 'ultra-service' ),
+		'projects_title'     => __( 'نمونه‌کارهای ما', 'ultra-service' ),
 		'testimonials_title' => __( 'مشتریان درباره ما چه می‌گویند', 'ultra-service' ),
-		'clients_title'     => __( 'افتخار همکاری با شما', 'ultra-service' ),
-		'cta_title'         => __( 'آماده شروع همکاری هستید؟', 'ultra-service' ),
-		'cta_button_text'   => __( 'تماس با ما', 'ultra-service' ),
-		'phone'             => '',
-		'email'             => '',
-		'address'           => '',
-		'calc_enabled'      => '1',
-		'calc_page'         => '0',
-		'calc_form_id'      => '0',
-		'calc_button_text'  => __( 'محاسبه قیمت سایت', 'ultra-service' ),
-		'docs_enabled'      => '1',
-		'docs_slug'         => 'docs',
-		'docs_title'        => __( 'مرکز راهنما و مستندات', 'ultra-service' ),
-		'docs_subtitle'     => __( 'پاسخ پرسش‌های رایج، آموزش‌ها و راهنمای استفاده از خدمات.', 'ultra-service' ),
+		'clients_title'      => __( 'افتخار همکاری با شما', 'ultra-service' ),
+		'cta_title'          => __( 'آماده شروع همکاری هستید؟', 'ultra-service' ),
+		'cta_button_text'    => __( 'تماس با ما', 'ultra-service' ),
+		'phone'              => '',
+		'email'              => '',
+		'address'            => '',
+		'demo_content'       => '0',
+		'calc_enabled'       => '1',
+		'calc_page'          => '0',
+		'order_page'         => '0',
+		'contact_page'       => '0',
+		'calc_form_id'       => '0',
+		'calc_button_text'   => __( 'سایت خودت رو بساز', 'ultra-service' ),
+		'docs_enabled'       => '1',
+		'docs_slug'          => 'docs',
+		'docs_title'         => __( 'مرکز راهنما و مستندات', 'ultra-service' ),
+		'docs_subtitle'      => __( 'پاسخ پرسش‌های رایج، آموزش‌ها و راهنمای استفاده از خدمات.', 'ultra-service' ),
 	);
 }
 
@@ -189,5 +192,34 @@ function ultra_service_customize_register( $wp_customize ) {
 			)
 		);
 	}
+
+	$wp_customize->add_section(
+		'ultra_service_content_source',
+		array(
+			'title'       => __( 'منبع محتوا و دمو', 'ultra-service' ),
+			'description' => __( 'کارت‌های خدمات، نمونه‌کار، نظرات، مشتریان، بلاگ و مستندات از پست‌های واقعی خوانده می‌شوند. متن‌های ثابت هیرو/FAQ با ویجت‌های المنتور ویرایش می‌شوند. محتوای نمایشی فقط برای پیش‌نمایش طرح است.', 'ultra-service' ),
+			'panel'       => 'ultra_service_home',
+			'priority'    => 25,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'ultra_service_demo_content',
+		array(
+			'default'           => ultra_service_defaults()['demo_content'],
+			'sanitize_callback' => function ( $value ) {
+				return rest_sanitize_boolean( $value ) ? '1' : '0';
+			},
+		)
+	);
+	$wp_customize->add_control(
+		'ultra_service_demo_content',
+		array(
+			'label'       => __( 'نمایش محتوای نمایشی وقتی داده واقعی نیست', 'ultra-service' ),
+			'description' => __( 'اگر خاموش باشد، آرشیو خالی به‌جای کارت‌های فیک، حالت خالی نشان می‌دهد. ویجت‌های المنتور همچنان متن ذخیره‌شده خودشان را نشان می‌دهند.', 'ultra-service' ),
+			'section'     => 'ultra_service_content_source',
+			'type'        => 'checkbox',
+		)
+	);
 }
 add_action( 'customize_register', 'ultra_service_customize_register' );

@@ -5,8 +5,13 @@
  * @package Ultra_Service
  */
 
-$c        = ultra_service_page_section( 'contact', 'hero', $args ?? array() );
+$args     = isset( $args ) && is_array( $args ) ? $args : array();
+$c        = ultra_service_page_section( 'contact', 'hero', $args );
 $contacts = is_array( $c['contacts'] ) ? $c['contacts'] : array();
+
+if ( ! ultra_service_args_from_widget( $c ) && function_exists( 'ultra_service_apply_customizer_contacts' ) ) {
+	$contacts = ultra_service_apply_customizer_contacts( $contacts );
+}
 ?>
 <section class="page-hero">
 	<div class="container">

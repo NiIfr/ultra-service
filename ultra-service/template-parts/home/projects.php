@@ -1,19 +1,20 @@
 <?php
 /**
- * Featured projects. Uses project posts when any exist, otherwise the defaults.
+ * Featured projects. Prefers project posts; otherwise Elementor items or demo.
  *
  * @package Ultra_Service
  */
 
-$c     = ultra_service_home_section( 'projects', $args ?? array() );
-$cards = array();
+$args = isset( $args ) && is_array( $args ) ? $args : array();
+$c    = ultra_service_home_section( 'projects', $args );
+$live = array();
 
 $query = ultra_service_get_projects( 4, false );
 if ( $query->have_posts() ) {
 	while ( $query->have_posts() ) {
 		$query->the_post();
-		$terms   = get_the_terms( get_the_ID(), 'ultra_project_cat' );
-		$cards[] = array(
+		$terms  = get_the_terms( get_the_ID(), 'ultra_project_cat' );
+		$live[] = array(
 			'title' => get_the_title(),
 			'url'   => get_permalink(),
 			'tag'   => is_array( $terms ) && $terms ? $terms[0]->name : '',
@@ -24,18 +25,10 @@ if ( $query->have_posts() ) {
 		);
 	}
 	wp_reset_postdata();
-} elseif ( is_array( $c['items'] ) ) {
-	foreach ( $c['items'] as $item ) {
-		$cards[] = array_merge(
-			array(
-				'url'   => '#',
-				'stack' => '',
-				'thumb' => '',
-			),
-			$item
-		);
-	}
 }
+
+$resolved = ultra_service_resolve_cards( $live, is_array( $c['items'] ) ? $c['items'] : array(), $c );
+$cards    = $resolved['cards'];
 ?>
 <section class="section home-projects" id="projects">
 	<div class="container">
@@ -51,9 +44,24 @@ if ( $query->have_posts() ) {
 			<?php endif; ?>
 		</header>
 
+		<?php ultra_service_demo_badge( $resolved['is_demo'] ); ?>
+
 		<?php if ( $cards ) : ?>
 			<div class="home-project-grid">
 				<?php foreach ( $cards as $card ) : ?>
+					<?php
+					$card = array_merge(
+						array(
+							'url'   => '#',
+							'stack' => '',
+							'thumb' => '',
+							'tag'   => '',
+							'meta'  => '',
+							'text'  => '',
+						),
+						$card
+					);
+					?>
 					<article class="home-project-card">
 						<a class="home-project-thumb" href="<?php echo esc_url( $card['url'] ); ?>" tabindex="-1" aria-hidden="true">
 							<?php if ( $card['thumb'] ) : ?>
@@ -78,6 +86,15 @@ if ( $query->have_posts() ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
+		<?php else : ?>
+			<?php
+			ultra_service_empty_state(
+				__( 'هنوز نمونه‌کاری ثبت نشده است', 'ultra-service' ),
+				__( 'پروژه‌ها را در پیشخوان اضافه کنید یا این بخش را با ویجت المنتور پر کنید.', 'ultra-service' ),
+				__( 'افزودن پروژه', 'ultra-service' ),
+				admin_url( 'post-new.php?post_type=ultra_project' )
+			);
+			?>
 		<?php endif; ?>
 	</div>
 </section>

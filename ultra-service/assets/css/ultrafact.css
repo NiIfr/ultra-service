@@ -79,13 +79,75 @@
 	color: #b42318;
 }
 
+.us-calc-shell,
+.us-order-shell {
+	margin-top: 8px;
+}
+
+.us-calc-fallback,
+.us-order-fallback {
+	padding: 28px 22px;
+	text-align: center;
+}
+
+.us-order-fallback-actions,
+.us-order-alt {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	justify-content: center;
+	margin-top: 18px;
+}
+
+.uf-order,
+.uf-order-card {
+	max-width: 720px;
+	margin-inline: auto;
+}
+
 @media (max-width: 860px) {
 	.uf {
 		border-radius: var(--radius);
 	}
 
+	.uf .uf-layout {
+		display: flex;
+		flex-direction: column;
+	}
+
 	.uf .uf-summary {
 		top: auto;
+		order: -1;
+		position: sticky;
+		bottom: 0;
+		z-index: 5;
+		margin-bottom: 12px;
+		box-shadow: 0 -8px 24px rgba(19, 27, 46, 0.08);
+	}
+
+	.uf .uf-total,
+	.uf .uf-deposit {
+		font-size: 1.1rem;
+	}
+
+	.uf .uf-actions {
+		display: grid;
+		gap: 10px;
+	}
+
+	.uf .uf-actions .uf-button {
+		width: 100%;
+	}
+
+	.us-order-fallback-actions,
+	.us-order-alt {
+		flex-direction: column;
+	}
+
+	.us-order-fallback-actions .btn,
+	.us-order-alt .btn {
+		width: 100%;
+		text-align: center;
 	}
 }
 

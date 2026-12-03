@@ -107,8 +107,30 @@ function ultra_service_fallback_menu() {
 	if ( post_type_exists( 'service' ) ) {
 		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'service' ) ) . '">' . esc_html__( 'خدمات', 'ultra-service' ) . '</a></li>';
 	}
-	if ( post_type_exists( 'ultra_doc' ) ) {
+	if ( post_type_exists( 'ultra_project' ) ) {
+		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'ultra_project' ) ) . '">' . esc_html__( 'نمونه‌کارها', 'ultra-service' ) . '</a></li>';
+	}
+	if ( post_type_exists( 'ultra_doc' ) && ultra_service_mod_bool( 'docs_enabled' ) ) {
 		echo '<li><a href="' . esc_url( get_post_type_archive_link( 'ultra_doc' ) ) . '">' . esc_html__( 'مستندات', 'ultra-service' ) . '</a></li>';
 	}
 	echo '</ul>';
 }
+
+/**
+ * Flush rewrite rules once after theme updates so CPT archives resolve.
+ */
+function ultra_service_maybe_flush_rewrites() {
+	$stored = get_option( 'ultra_service_rewrite_version' );
+	if ( ULTRA_SERVICE_VERSION === $stored ) {
+		return;
+	}
+	flush_rewrite_rules( false );
+	update_option( 'ultra_service_rewrite_version', ULTRA_SERVICE_VERSION );
+}
+add_action( 'init', 'ultra_service_maybe_flush_rewrites', 99 );
+
+function ultra_service_flush_rewrites_on_switch() {
+	flush_rewrite_rules( false );
+	update_option( 'ultra_service_rewrite_version', ULTRA_SERVICE_VERSION );
+}
+add_action( 'after_switch_theme', 'ultra_service_flush_rewrites_on_switch' );

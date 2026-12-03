@@ -1,13 +1,14 @@
 <?php
 /**
- * Services detailed 2-column catalog. Uses live `service` posts when present,
- * otherwise falls back to the design defaults.
+ * Services detailed catalog. Prefers live `service` posts; otherwise Elementor
+ * items or optional demo defaults.
  *
  * @package Ultra_Service
  */
 
-$c     = ultra_service_page_section( 'services', 'catalog', $args ?? array() );
-$cards = array();
+$args  = isset( $args ) && is_array( $args ) ? $args : array();
+$c     = ultra_service_page_section( 'services', 'catalog', $args );
+$live  = array();
 
 if ( function_exists( 'post_type_exists' ) && post_type_exists( 'service' ) ) {
 	$query = new WP_Query(
@@ -22,7 +23,7 @@ if ( function_exists( 'post_type_exists' ) && post_type_exists( 'service' ) ) {
 	if ( $query->have_posts() ) {
 		while ( $query->have_posts() ) {
 			$query->the_post();
-			$cards[] = array(
+			$live[] = array(
 				'icon'        => 'monitor',
 				'badge'       => __( 'سرویس تخصصی', 'ultra-service' ),
 				'title'       => get_the_title(),
@@ -38,9 +39,8 @@ if ( function_exists( 'post_type_exists' ) && post_type_exists( 'service' ) ) {
 	}
 }
 
-if ( ! $cards && is_array( $c['items'] ) ) {
-	$cards = $c['items'];
-}
+$resolved = ultra_service_resolve_cards( $live, is_array( $c['items'] ) ? $c['items'] : array(), $c );
+$cards    = $resolved['cards'];
 ?>
 <section class="section" id="catalog">
 	<div class="container">
@@ -53,6 +53,8 @@ if ( ! $cards && is_array( $c['items'] ) ) {
 				<p class="home-lead"><?php echo esc_html( $c['description'] ); ?></p>
 			<?php endif; ?>
 		</header>
+
+		<?php ultra_service_demo_badge( $resolved['is_demo'] ); ?>
 
 		<?php if ( $cards ) : ?>
 			<div class="us-services-grid">
@@ -93,6 +95,15 @@ if ( ! $cards && is_array( $c['items'] ) ) {
 					</article>
 				<?php endforeach; ?>
 			</div>
+		<?php else : ?>
+			<?php
+			ultra_service_empty_state(
+				__( 'هنوز سرویسی ثبت نشده است', 'ultra-service' ),
+				__( 'از پیشخوان وردپرس یک آیتم در «خدمات» منتشر کنید، یا این بخش را با ویجت المنتور و آیتم‌های دستی بسازید.', 'ultra-service' ),
+				__( 'افزودن خدمت', 'ultra-service' ),
+				admin_url( 'post-new.php?post_type=service' )
+			);
+			?>
 		<?php endif; ?>
 	</div>
 </section>
