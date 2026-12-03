@@ -327,6 +327,11 @@ function ultra_service_home_content() {
 			'message_label'     => 'توضیحات و اهداف کلی پروژه (اختیاری)',
 			'message_placeholder' => 'توضیحاتی درباره پروژه، نمونه سایت‌های مدنظرتان یا بودجه تقریبی بنویسید.',
 			'submit_text'       => 'ثبت نهایی و دریافت مشاوره رایگان',
+			'build_eyebrow'     => 'مسیر سریع‌تر بدون انتظار مشاوره',
+			'build_title'       => 'سایت خودت رو بساز',
+			'build_text'        => 'امکانات را خودت انتخاب کن، برآورد تومانی ببین و همان‌جا پیش‌فاکتور بگیر.',
+			'build_button'      => 'مشاهده قیمت و ساخت سایت',
+			'build_url'         => '/calculator/',
 		),
 	);
 }
@@ -452,6 +457,11 @@ function ultra_service_home_label( $key ) {
 		'method_options'     => 'گزینه‌های روش ارتباط (هر خط یک گزینه)',
 		'message_label'      => 'برچسب توضیحات',
 		'message_placeholder' => 'راهنمای توضیحات',
+		'build_eyebrow'      => 'تیتر کوچک بنر ساخت سایت',
+		'build_title'        => 'عنوان بنر ساخت سایت',
+		'build_text'         => 'متن بنر ساخت سایت',
+		'build_button'       => 'متن دکمه ساخت سایت',
+		'build_url'          => 'لینک ساخت سایت / ماشین‌حساب',
 		'submit_text'        => 'متن دکمه ارسال',
 		'step'               => 'شماره مرحله',
 		'question'           => 'سوال',
