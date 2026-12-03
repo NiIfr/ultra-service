@@ -1,5 +1,5 @@
 @font-face {
-	font-family: 'Yekan Bakh FaNum';
+	font-family: 'YekanBakhFaNum';
 	font-style: normal;
 	font-weight: 100 900;
 	font-display: swap;
@@ -27,7 +27,7 @@
 	--shadow: 0 12px 32px rgba(19, 27, 46, 0.08);
 	--header-height: 76px;
 	--container: 1200px;
-	--font-base: 'Yekan Bakh FaNum', Tahoma, 'Segoe UI', sans-serif;
+	--font-base: 'YekanBakhFaNum', Tahoma, 'Segoe UI', sans-serif;
 }
 
 *,
