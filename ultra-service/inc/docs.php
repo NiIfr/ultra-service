@@ -39,20 +39,24 @@ function ultra_service_register_docs() {
 		'ultra_doc',
 		array(
 			'labels'            => array(
-				'name'          => __( 'دسته‌بندی مستندات', 'ultra-service' ),
-				'singular_name' => __( 'دسته‌بندی', 'ultra-service' ),
-				'add_new_item'  => __( 'افزودن دسته‌بندی', 'ultra-service' ),
-				'edit_item'     => __( 'ویرایش دسته‌بندی', 'ultra-service' ),
-				'all_items'     => __( 'همه دسته‌بندی‌ها', 'ultra-service' ),
-				'search_items'  => __( 'جستجوی دسته‌بندی', 'ultra-service' ),
+				'name'              => __( 'دسته‌بندی مستندات', 'ultra-service' ),
+				'singular_name'     => __( 'دسته‌بندی', 'ultra-service' ),
+				'add_new_item'      => __( 'افزودن دسته‌بندی', 'ultra-service' ),
+				'edit_item'         => __( 'ویرایش دسته‌بندی', 'ultra-service' ),
+				'all_items'         => __( 'همه دسته‌بندی‌ها', 'ultra-service' ),
+				'search_items'      => __( 'جستجوی دسته‌بندی', 'ultra-service' ),
+				'parent_item'       => __( 'محصول / قالب والد', 'ultra-service' ),
+				'parent_item_colon' => __( 'محصول / قالب والد:', 'ultra-service' ),
 			),
-			'hierarchical'      => false,
+			// Level 1 = product/theme (parent), Level 2 = section (child), Level 3 = ultra_doc posts.
+			'hierarchical'      => true,
 			'public'            => true,
 			'show_admin_column' => true,
 			'show_in_rest'      => true,
 			'rewrite'           => array(
-				'slug'       => $slug . '-category',
-				'with_front' => false,
+				'slug'         => $slug . '-category',
+				'with_front'   => false,
+				'hierarchical' => true,
 			),
 		)
 	);
@@ -140,6 +144,7 @@ add_action( 'save_post_ultra_doc', 'ultra_service_docs_flush_cache' );
 add_action( 'trashed_post', 'ultra_service_docs_flush_cache_for_post' );
 add_action( 'untrashed_post', 'ultra_service_docs_flush_cache_for_post' );
 add_action( 'deleted_post', 'ultra_service_docs_flush_cache_for_post' );
+add_action( 'created_doc_category', 'ultra_service_docs_flush_cache' );
 add_action( 'edited_doc_category', 'ultra_service_docs_flush_cache' );
 add_action( 'delete_doc_category', 'ultra_service_docs_flush_cache' );
 
@@ -149,6 +154,51 @@ function ultra_service_docs_flush_cache_on_terms( $object_id, $terms, $tt_ids, $
 	}
 }
 add_action( 'set_object_terms', 'ultra_service_docs_flush_cache_on_terms', 10, 4 );
+
+/**
+ * Prefer the deepest (leaf) category when a doc is assigned to several terms.
+ *
+ * @param array<int, WP_Term> $terms Assigned terms.
+ * @return WP_Term|null
+ */
+function ultra_service_docs_pick_leaf_term( $terms ) {
+	if ( ! is_array( $terms ) || ! $terms ) {
+		return null;
+	}
+
+	$ids = array();
+	foreach ( $terms as $term ) {
+		if ( $term instanceof WP_Term ) {
+			$ids[ (int) $term->term_id ] = true;
+		}
+	}
+
+	$best      = null;
+	$best_depth = -1;
+	foreach ( $terms as $term ) {
+		if ( ! ( $term instanceof WP_Term ) ) {
+			continue;
+		}
+		$depth  = 0;
+		$parent = (int) $term->parent;
+		$guard  = 0;
+		while ( $parent > 0 && $guard < 20 ) {
+			++$depth;
+			++$guard;
+			if ( isset( $ids[ $parent ] ) ) {
+				// Prefer a child over its ancestor when both are assigned.
+			}
+			$parent_term = get_term( $parent, 'doc_category' );
+			$parent      = ( $parent_term && ! is_wp_error( $parent_term ) ) ? (int) $parent_term->parent : 0;
+		}
+		if ( $depth > $best_depth ) {
+			$best_depth = $depth;
+			$best       = $term;
+		}
+	}
+
+	return $best ? $best : reset( $terms );
+}
 
 /**
  * @return array{docs: array<int, array>, terms: array<int, array>}
@@ -170,15 +220,20 @@ function ultra_service_docs_dataset() {
 	}
 
 	$cached = get_transient( 'ultra_service_docs_dataset' );
-	if ( is_array( $cached ) ) {
-		$dataset = $cached;
-		return $dataset;
+	if ( is_array( $cached ) && isset( $cached['terms'], $cached['docs'] ) ) {
+		// Invalidate legacy cache shape that lacked parent/slug fields.
+		$sample = reset( $cached['terms'] );
+		if ( false === $sample || ( is_array( $sample ) && array_key_exists( 'parent', $sample ) ) ) {
+			$dataset = $cached;
+			return $dataset;
+		}
 	}
 
+	// Include empty parents so product terms still appear when only children have posts.
 	$terms = get_terms(
 		array(
 			'taxonomy'   => 'doc_category',
-			'hide_empty' => true,
+			'hide_empty' => false,
 		)
 	);
 
@@ -192,8 +247,11 @@ function ultra_service_docs_dataset() {
 			$dataset['terms'][ $term->term_id ] = array(
 				'id'          => (int) $term->term_id,
 				'name'        => $term->name,
+				'slug'        => $term->slug,
 				'description' => $term->description,
 				'url'         => $link,
+				'parent'      => (int) $term->parent,
+				'count'       => (int) $term->count,
 			);
 		}
 	}
@@ -222,15 +280,10 @@ function ultra_service_docs_dataset() {
 			$summary = wp_html_excerpt( $text, 140, '…' );
 		}
 
-		// A doc is listed under its first category only, so it never appears twice.
 		$doc_terms = get_the_terms( $post, 'doc_category' );
-		$term_id   = 0;
-		$term_name = '';
-		if ( is_array( $doc_terms ) && $doc_terms ) {
-			$first     = reset( $doc_terms );
-			$term_id   = (int) $first->term_id;
-			$term_name = $first->name;
-		}
+		$picked    = ultra_service_docs_pick_leaf_term( is_array( $doc_terms ) ? $doc_terms : array() );
+		$term_id   = $picked ? (int) $picked->term_id : 0;
+		$term_name = $picked ? $picked->name : '';
 
 		$dataset['docs'][ $post->ID ] = array(
 			'id'      => (int) $post->ID,
@@ -282,6 +335,131 @@ function ultra_service_docs_flatten( $docs, $parent = null, $depth = 0, &$seen =
 }
 
 /**
+ * Docs keyed by assigned term id (leaf preferred).
+ *
+ * @return array<int, array<int, array>>
+ */
+function ultra_service_docs_by_term() {
+	static $by_term = null;
+
+	if ( null !== $by_term ) {
+		return $by_term;
+	}
+
+	$by_term = array();
+	foreach ( ultra_service_docs_dataset()['docs'] as $doc ) {
+		$by_term[ (int) $doc['term'] ][ $doc['id'] ] = $doc;
+	}
+
+	return $by_term;
+}
+
+/**
+ * Flattened docs for one category term.
+ *
+ * @param int $term_id Category id.
+ * @return array<int, array>
+ */
+function ultra_service_docs_for_term( $term_id ) {
+	$by_term = ultra_service_docs_by_term();
+	$term_id = (int) $term_id;
+
+	if ( empty( $by_term[ $term_id ] ) ) {
+		return array();
+	}
+
+	return ultra_service_docs_flatten( $by_term[ $term_id ] );
+}
+
+/**
+ * Level-2 category cards under a product (or a flat category acting as product).
+ *
+ * @param int $parent_id Parent term id.
+ * @return array<int, array{term: array, docs: array<int, array>}>
+ */
+function ultra_service_docs_children( $parent_id ) {
+	$parent_id = (int) $parent_id;
+	$data      = ultra_service_docs_dataset();
+	$children  = array();
+
+	foreach ( $data['terms'] as $term ) {
+		if ( (int) $term['parent'] !== $parent_id ) {
+			continue;
+		}
+		$docs = ultra_service_docs_for_term( $term['id'] );
+		if ( ! $docs ) {
+			continue;
+		}
+		$children[] = array(
+			'term' => $term,
+			'docs' => $docs,
+		);
+	}
+
+	return $children;
+}
+
+/**
+ * Level-1 products/themes for the docs archive.
+ *
+ * Root terms with children appear as products. Flat legacy terms (no children)
+ * appear as products that open directly to their article list.
+ *
+ * @return array<int, array{term: array, children: array, docs: array<int, array>, doc_count: int, category_count: int}>
+ */
+function ultra_service_docs_products() {
+	static $products = null;
+
+	if ( null !== $products ) {
+		return $products;
+	}
+
+	$data     = ultra_service_docs_dataset();
+	$products = array();
+
+	foreach ( $data['terms'] as $term ) {
+		if ( (int) $term['parent'] > 0 ) {
+			continue;
+		}
+
+		$children = ultra_service_docs_children( $term['id'] );
+		$own_docs = ultra_service_docs_for_term( $term['id'] );
+		$count    = count( $own_docs );
+		foreach ( $children as $child ) {
+			$count += count( $child['docs'] );
+		}
+
+		if ( ! $children && ! $own_docs ) {
+			continue;
+		}
+
+		$products[] = array(
+			'term'           => $term,
+			'children'       => $children,
+			'docs'           => $own_docs,
+			'doc_count'      => $count,
+			'category_count' => count( $children ),
+		);
+	}
+
+	// Orphan docs with no category.
+	$orphans = ultra_service_docs_for_term( 0 );
+	if ( $orphans ) {
+		$products[] = array(
+			'term'           => null,
+			'children'       => array(),
+			'docs'           => $orphans,
+			'doc_count'      => count( $orphans ),
+			'category_count' => 0,
+		);
+	}
+
+	return $products;
+}
+
+/**
+ * Flat groups (leaf categories + uncategorized) for neighbors / legacy callers.
+ *
  * @return array<int, array{term: array|null, docs: array<int, array>}>
  */
 function ultra_service_docs_groups() {
@@ -291,33 +469,49 @@ function ultra_service_docs_groups() {
 		return $groups;
 	}
 
-	$data    = ultra_service_docs_dataset();
-	$by_term = array();
-	foreach ( $data['docs'] as $doc ) {
-		$by_term[ $doc['term'] ][ $doc['id'] ] = $doc;
-	}
+	$data     = ultra_service_docs_dataset();
+	$by_term  = ultra_service_docs_by_term();
+	$groups   = array();
+	$consumed = array();
 
-	$groups = array();
-	foreach ( $data['terms'] as $term ) {
-		if ( empty( $by_term[ $term['id'] ] ) ) {
+	foreach ( ultra_service_docs_products() as $product ) {
+		if ( $product['children'] ) {
+			foreach ( $product['children'] as $child ) {
+				$groups[]                        = $child;
+				$consumed[ $child['term']['id'] ] = true;
+			}
+			if ( $product['docs'] && $product['term'] ) {
+				$groups[]                             = array(
+					'term' => $product['term'],
+					'docs' => $product['docs'],
+				);
+				$consumed[ $product['term']['id'] ] = true;
+			}
 			continue;
 		}
 
+		if ( $product['term'] ) {
+			$groups[]                             = array(
+				'term' => $product['term'],
+				'docs' => $product['docs'],
+			);
+			$consumed[ $product['term']['id'] ] = true;
+		} else {
+			$groups[] = array(
+				'term' => null,
+				'docs' => $product['docs'],
+			);
+			$consumed[0] = true;
+		}
+	}
+
+	foreach ( $data['terms'] as $term ) {
+		if ( isset( $consumed[ $term['id'] ] ) || empty( $by_term[ $term['id'] ] ) ) {
+			continue;
+		}
 		$groups[] = array(
 			'term' => $term,
 			'docs' => ultra_service_docs_flatten( $by_term[ $term['id'] ] ),
-		);
-		unset( $by_term[ $term['id'] ] );
-	}
-
-	$rest = array();
-	foreach ( $by_term as $docs ) {
-		$rest += $docs;
-	}
-	if ( $rest ) {
-		$groups[] = array(
-			'term' => null,
-			'docs' => ultra_service_docs_flatten( $rest ),
 		);
 	}
 
@@ -325,17 +519,70 @@ function ultra_service_docs_groups() {
 }
 
 /**
+ * Three-level tree for the sidebar: product → category → articles.
+ *
+ * @return array<int, array{term: array|null, children: array, docs: array}>
+ */
+function ultra_service_docs_tree() {
+	return ultra_service_docs_products();
+}
+
+/**
  * @param int $term_id Category id.
- * @return array<int, array>|null Group for the term, or null.
+ * @return array{term: array|null, docs: array<int, array>}|null
  */
 function ultra_service_docs_group_for_term( $term_id ) {
-	foreach ( ultra_service_docs_groups() as $group ) {
-		if ( $group['term'] && (int) $group['term']['id'] === (int) $term_id ) {
-			return $group;
-		}
+	$term_id = (int) $term_id;
+	$docs    = ultra_service_docs_for_term( $term_id );
+	$data    = ultra_service_docs_dataset();
+
+	if ( ! $docs ) {
+		return null;
 	}
 
-	return null;
+	return array(
+		'term' => isset( $data['terms'][ $term_id ] ) ? $data['terms'][ $term_id ] : null,
+		'docs' => $docs,
+	);
+}
+
+/**
+ * Resolve product + category crumbs for a term id.
+ *
+ * @param int $term_id Term id.
+ * @return array{product: array|null, category: array|null}
+ */
+function ultra_service_docs_term_ancestry( $term_id ) {
+	$data   = ultra_service_docs_dataset();
+	$term_id = (int) $term_id;
+	$term   = isset( $data['terms'][ $term_id ] ) ? $data['terms'][ $term_id ] : null;
+
+	if ( ! $term ) {
+		return array(
+			'product'  => null,
+			'category' => null,
+		);
+	}
+
+	if ( (int) $term['parent'] > 0 && isset( $data['terms'][ $term['parent'] ] ) ) {
+		return array(
+			'product'  => $data['terms'][ $term['parent'] ],
+			'category' => $term,
+		);
+	}
+
+	$children = ultra_service_docs_children( $term_id );
+	if ( $children ) {
+		return array(
+			'product'  => $term,
+			'category' => null,
+		);
+	}
+
+	return array(
+		'product'  => $term,
+		'category' => null,
+	);
 }
 
 /**
@@ -457,13 +704,43 @@ function ultra_service_docs_breadcrumbs() {
 	);
 
 	$data = ultra_service_docs_dataset();
-	if ( is_singular( 'ultra_doc' ) ) {
-		$doc = isset( $data['docs'][ get_the_ID() ] ) ? $data['docs'][ get_the_ID() ] : null;
-		if ( $doc && $doc['term'] && isset( $data['terms'][ $doc['term'] ] ) ) {
+
+	if ( is_tax( 'doc_category' ) ) {
+		$term_id  = get_queried_object_id();
+		$ancestry = ultra_service_docs_term_ancestry( $term_id );
+		if ( $ancestry['product'] ) {
 			$crumbs[] = array(
-				'label' => $data['terms'][ $doc['term'] ]['name'],
-				'url'   => $data['terms'][ $doc['term'] ]['url'],
+				'label' => $ancestry['product']['name'],
+				'url'   => $ancestry['product']['url'],
 			);
+		}
+		if ( $ancestry['category'] ) {
+			$crumbs[] = array(
+				'label' => $ancestry['category']['name'],
+				'url'   => $ancestry['category']['url'],
+			);
+		}
+	} elseif ( is_singular( 'ultra_doc' ) ) {
+		$doc = isset( $data['docs'][ get_the_ID() ] ) ? $data['docs'][ get_the_ID() ] : null;
+		if ( $doc && $doc['term'] ) {
+			$ancestry = ultra_service_docs_term_ancestry( (int) $doc['term'] );
+			if ( $ancestry['product'] ) {
+				$crumbs[] = array(
+					'label' => $ancestry['product']['name'],
+					'url'   => $ancestry['product']['url'],
+				);
+			}
+			if ( $ancestry['category'] ) {
+				$crumbs[] = array(
+					'label' => $ancestry['category']['name'],
+					'url'   => $ancestry['category']['url'],
+				);
+			} elseif ( isset( $data['terms'][ $doc['term'] ] ) && ! $ancestry['product'] ) {
+				$crumbs[] = array(
+					'label' => $data['terms'][ $doc['term'] ]['name'],
+					'url'   => $data['terms'][ $doc['term'] ]['url'],
+				);
+			}
 		}
 	}
 
