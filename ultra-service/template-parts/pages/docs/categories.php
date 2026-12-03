@@ -1,9 +1,10 @@
 <?php
 /**
- * Docs archive level-1: product / theme cards.
+ * Docs archive: product tabs → category topic cards → article titles.
  *
- * Live data uses hierarchical `doc_category` roots (products). Demo/manual
- * items may nest categories + article titles for a three-step preview.
+ * Level 1 = tabs (product / theme).
+ * Level 2 = cards inside the active tab (sections like WooCommerce).
+ * Level 3 = clickable titles under each card.
  *
  * @package Ultra_Service
  */
@@ -41,6 +42,33 @@ if ( 'posts' === $source ) {
 		$is_demo    = true;
 	}
 }
+
+/**
+ * Render one product tab panel of topic cards.
+ *
+ * @param array $sections List of arrays with title/url/icon/docs.
+ * @return void
+ */
+$render_sections = static function ( $sections ) {
+	if ( ! $sections ) {
+		return;
+	}
+	echo '<div class="docs-categories docs-sections">';
+	foreach ( $sections as $section ) {
+		get_template_part(
+			'template-parts/docs-topic-card',
+			null,
+			array(
+				'title' => $section['title'] ?? '',
+				'url'   => $section['url'] ?? '',
+				'icon'  => $section['icon'] ?? 'book',
+				'docs'  => $section['docs'] ?? array(),
+				'limit' => isset( $section['limit'] ) ? (int) $section['limit'] : 12,
+			)
+		);
+	}
+	echo '</div>';
+};
 ?>
 <section class="section" id="docs-categories">
 	<div class="container">
@@ -61,101 +89,151 @@ if ( 'posts' === $source ) {
 				<aside class="docs-sidebar">
 					<?php get_template_part( 'template-parts/docs-sidebar' ); ?>
 				</aside>
-				<div class="docs-categories docs-products">
-					<?php foreach ( $products as $product ) : ?>
+
+				<div class="docs-tabs" data-docs-tabs>
+					<div class="docs-tablist" role="tablist" aria-label="<?php esc_attr_e( 'محصولات و قالب‌ها', 'ultra-service' ); ?>">
+						<?php foreach ( $products as $index => $product ) : ?>
+							<?php
+							$term      = $product['term'];
+							$tab_id    = $term ? (int) $term['id'] : ( 'orphan-' . $index );
+							$tab_slug  = $term && ! empty( $term['slug'] ) ? (string) $term['slug'] : ( 'product-' . $index );
+							$tab_name  = $term ? $term['name'] : __( 'سایر مستندات', 'ultra-service' );
+							$selected  = 0 === (int) $index;
+							?>
+							<button
+								type="button"
+								class="docs-tab"
+								role="tab"
+								id="docs-tab-<?php echo esc_attr( (string) $tab_id ); ?>"
+								aria-controls="docs-panel-<?php echo esc_attr( (string) $tab_id ); ?>"
+								aria-selected="<?php echo $selected ? 'true' : 'false'; ?>"
+								tabindex="<?php echo $selected ? '0' : '-1'; ?>"
+								data-docs-tab="<?php echo esc_attr( $tab_slug ); ?>"
+							>
+								<?php echo esc_html( $tab_name ); ?>
+								<span class="docs-tab-count"><?php echo esc_html( number_format_i18n( (int) $product['doc_count'] ) ); ?></span>
+							</button>
+						<?php endforeach; ?>
+					</div>
+
+					<?php foreach ( $products as $index => $product ) : ?>
 						<?php
-						$term = $product['term'];
-						$url  = $term ? $term['url'] : get_post_type_archive_link( 'ultra_doc' );
-						$name = $term ? $term['name'] : __( 'سایر مستندات', 'ultra-service' );
-						$desc = $term ? $term['description'] : '';
+						$term     = $product['term'];
+						$tab_id   = $term ? (int) $term['id'] : ( 'orphan-' . $index );
+						$tab_slug = $term && ! empty( $term['slug'] ) ? (string) $term['slug'] : ( 'product-' . $index );
+						$hidden   = 0 !== (int) $index;
+						$sections = array();
+
+						if ( $product['children'] ) {
+							foreach ( $product['children'] as $child ) {
+								$sections[] = array(
+									'title' => $child['term']['name'],
+									'url'   => $child['term']['url'],
+									'icon'  => ultra_service_docs_category_icon( $child['term']['name'] ),
+									'docs'  => $child['docs'],
+								);
+							}
+						}
+
+						if ( $product['docs'] ) {
+							$sections[] = array(
+								'title' => $product['children']
+									? __( 'عناوین مستقیم', 'ultra-service' )
+									: ( $term ? $term['name'] : __( 'عناوین', 'ultra-service' ) ),
+								'url'   => $term ? $term['url'] : '',
+								'icon'  => $product['children'] ? 'file-text' : ultra_service_docs_category_icon( $term ? $term['name'] : '' ),
+								'docs'  => $product['docs'],
+							);
+						}
 						?>
-						<article class="us-card docs-card docs-product-card">
-							<p class="docs-card-kicker"><?php esc_html_e( 'محصول / قالب', 'ultra-service' ); ?></p>
-							<h3 class="docs-card-title">
-								<a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $name ); ?></a>
-							</h3>
-							<?php if ( $desc ) : ?>
-								<p class="docs-card-desc"><?php echo esc_html( $desc ); ?></p>
-							<?php endif; ?>
-							<ul class="docs-card-meta">
-								<?php if ( $product['category_count'] > 0 ) : ?>
-									<li>
-										<?php
-										printf(
-											/* translators: %s: number of categories. */
-											esc_html__( '%s دسته', 'ultra-service' ),
-											esc_html( number_format_i18n( $product['category_count'] ) )
-										);
-										?>
-									</li>
-								<?php endif; ?>
-								<li>
-									<?php
-									printf(
-										/* translators: %s: number of documents. */
-										esc_html__( '%s عنوان', 'ultra-service' ),
-										esc_html( number_format_i18n( $product['doc_count'] ) )
-									);
-									?>
-								</li>
-							</ul>
-							<?php if ( $product['children'] ) : ?>
-								<ul class="docs-card-list">
-									<?php foreach ( array_slice( $product['children'], 0, 4 ) as $child ) : ?>
-										<li>
-											<a href="<?php echo esc_url( $child['term']['url'] ); ?>"><?php echo esc_html( $child['term']['name'] ); ?></a>
-										</li>
-									<?php endforeach; ?>
-								</ul>
-							<?php elseif ( $product['docs'] ) : ?>
-								<ul class="docs-card-list">
-									<?php foreach ( array_slice( $product['docs'], 0, 4 ) as $doc ) : ?>
-										<li>
-											<a href="<?php echo esc_url( $doc['url'] ); ?>"><?php echo esc_html( $doc['title'] ); ?></a>
-										</li>
-									<?php endforeach; ?>
-								</ul>
-							<?php endif; ?>
-							<a class="docs-card-more" href="<?php echo esc_url( $url ); ?>">
-								<?php echo $product['children'] ? esc_html__( 'مشاهده دسته‌ها', 'ultra-service' ) : esc_html__( 'مشاهده عناوین', 'ultra-service' ); ?>
-							</a>
-						</article>
+						<div
+							class="docs-tabpanel"
+							role="tabpanel"
+							id="docs-panel-<?php echo esc_attr( (string) $tab_id ); ?>"
+							aria-labelledby="docs-tab-<?php echo esc_attr( (string) $tab_id ); ?>"
+							data-docs-panel="<?php echo esc_attr( $tab_slug ); ?>"
+							<?php echo $hidden ? ' hidden' : ''; ?>
+						>
+							<?php $render_sections( $sections ); ?>
+						</div>
 					<?php endforeach; ?>
 				</div>
 			</div>
 		<?php elseif ( $use_manual ) : ?>
-			<div class="us-docs-grid docs-products">
-				<?php foreach ( $manual as $item ) : ?>
+			<div class="docs-tabs" data-docs-tabs>
+				<div class="docs-tablist" role="tablist" aria-label="<?php esc_attr_e( 'محصولات و قالب‌ها', 'ultra-service' ); ?>">
+					<?php foreach ( $manual as $index => $item ) : ?>
+						<?php
+						$tab_slug = sanitize_title( (string) ( $item['title'] ?? ( 'demo-' . $index ) ) );
+						$selected = 0 === (int) $index;
+						?>
+						<button
+							type="button"
+							class="docs-tab"
+							role="tab"
+							id="docs-tab-demo-<?php echo esc_attr( (string) $index ); ?>"
+							aria-controls="docs-panel-demo-<?php echo esc_attr( (string) $index ); ?>"
+							aria-selected="<?php echo $selected ? 'true' : 'false'; ?>"
+							tabindex="<?php echo $selected ? '0' : '-1'; ?>"
+							data-docs-tab="<?php echo esc_attr( $tab_slug ); ?>"
+						>
+							<?php echo esc_html( $item['title'] ?? '' ); ?>
+						</button>
+					<?php endforeach; ?>
+				</div>
+
+				<?php foreach ( $manual as $index => $item ) : ?>
 					<?php
+					$tab_slug   = sanitize_title( (string) ( $item['title'] ?? ( 'demo-' . $index ) ) );
 					$categories = is_array( $item['categories'] ?? null ) ? $item['categories'] : array();
-					$lines      = ultra_service_home_lines( $item['checklist'] ?? '' );
+					$sections   = array();
+
+					foreach ( $categories as $category ) {
+						$titles = ultra_service_home_lines( $category['titles'] ?? '' );
+						$docs   = array();
+						foreach ( $titles as $line ) {
+							$docs[] = array(
+								'title' => $line,
+								'url'   => $item['url'] ?? '#docs-categories',
+							);
+						}
+						$sections[] = array(
+							'title' => $category['title'] ?? '',
+							'url'   => $item['url'] ?? '',
+							'icon'  => ultra_service_docs_category_icon( $category['title'] ?? '' ),
+							'docs'  => $docs,
+							'limit' => 0,
+						);
+					}
+
+					if ( ! $sections ) {
+						$lines = ultra_service_home_lines( $item['checklist'] ?? '' );
+						$docs  = array();
+						foreach ( $lines as $line ) {
+							$docs[] = array(
+								'title' => $line,
+								'url'   => $item['url'] ?? '#docs-categories',
+							);
+						}
+						$sections[] = array(
+							'title' => $item['title'] ?? '',
+							'url'   => $item['url'] ?? '',
+							'icon'  => $item['icon'] ?? 'book',
+							'docs'  => $docs,
+							'limit' => 0,
+						);
+					}
 					?>
-					<article class="us-card docs-card docs-product-card">
-						<span class="home-service-icon"><?php echo ultra_service_icon( $item['icon'] ?? 'book' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?></span>
-						<p class="docs-card-kicker"><?php esc_html_e( 'محصول / قالب', 'ultra-service' ); ?></p>
-						<h3 class="docs-card-title"><a href="<?php echo esc_url( $item['url'] ?? '#docs-categories' ); ?>"><?php echo esc_html( $item['title'] ); ?></a></h3>
-						<p class="docs-card-desc"><?php echo esc_html( $item['text'] ); ?></p>
-						<?php if ( $categories ) : ?>
-							<ul class="docs-card-list">
-								<?php foreach ( $categories as $category ) : ?>
-									<li><strong><?php echo esc_html( $category['title'] ?? '' ); ?></strong>
-										<?php
-										$titles = ultra_service_home_lines( $category['titles'] ?? '' );
-										if ( $titles ) :
-											?>
-											<span class="docs-card-sublist"><?php echo esc_html( implode( ' · ', array_slice( $titles, 0, 3 ) ) ); ?></span>
-										<?php endif; ?>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						<?php elseif ( $lines ) : ?>
-							<ul class="us-checklist">
-								<?php foreach ( $lines as $line ) : ?>
-									<li><?php echo ultra_service_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static SVG. ?><?php echo esc_html( $line ); ?></li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
-					</article>
+					<div
+						class="docs-tabpanel"
+						role="tabpanel"
+						id="docs-panel-demo-<?php echo esc_attr( (string) $index ); ?>"
+						aria-labelledby="docs-tab-demo-<?php echo esc_attr( (string) $index ); ?>"
+						data-docs-panel="<?php echo esc_attr( $tab_slug ); ?>"
+						<?php echo 0 !== (int) $index ? ' hidden' : ''; ?>
+					>
+						<?php $render_sections( $sections ); ?>
+					</div>
 				<?php endforeach; ?>
 			</div>
 		<?php else : ?>

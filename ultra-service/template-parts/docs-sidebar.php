@@ -52,9 +52,16 @@ foreach ( $tree as $product ) {
 				<details class="docs-nav-group docs-nav-product"<?php echo $product_open ? ' open' : ''; ?>>
 					<summary><?php echo esc_html( $product_name ); ?></summary>
 
-					<?php if ( $product_url ) : ?>
+					<?php
+					$overview_url = $product_url;
+					$archive_url  = get_post_type_archive_link( 'ultra_doc' );
+					if ( $archive_url && $product['term'] && ! empty( $product['term']['slug'] ) ) {
+						$overview_url = add_query_arg( 'product', $product['term']['slug'], $archive_url );
+					}
+					?>
+					<?php if ( $overview_url ) : ?>
 						<p class="docs-nav-overview">
-							<a href="<?php echo esc_url( $product_url ); ?>"<?php echo $current_term === $term_id ? ' aria-current="page"' : ''; ?>>
+							<a href="<?php echo esc_url( $overview_url ); ?>">
 								<?php esc_html_e( 'نمای کلی محصول', 'ultra-service' ); ?>
 							</a>
 						</p>
