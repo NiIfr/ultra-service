@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ULTRA_SERVICE_VERSION', '0.1.0' );
+define( 'ULTRA_SERVICE_VERSION', '0.1.1' );
 
 require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/post-types.php';
